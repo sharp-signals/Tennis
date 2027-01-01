@@ -481,7 +481,15 @@ class LaverOnlyBrainReviewRegressionTests(unittest.TestCase):
         def cached_hand(_tour, opponent):
             return "L" if "A" in str(opponent) else "R"
 
+        class FixtureClock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                instant = cls(2026, 10, 19, 12, tzinfo=timezone.utc)
+                return instant.astimezone(tz) if tz else instant.replace(tzinfo=None)
+
         with ExitStack() as stack:
+            # Keep the 90-day quality window relative to this October fixture.
+            stack.enter_context(patch.object(fetch_data, "datetime", FixtureClock))
             stack.enter_context(patch.object(
                 main.competition_evidence,
                 "activation_from_environment",

@@ -17,7 +17,7 @@ from typing import Any, Iterable, Mapping
 import pandas as pd
 
 from .config import INVESTOR_PROFILE_ODDS_HIGH, INVESTOR_PROFILE_ODDS_LOW
-from .contextual_family_replay import _cached_material
+from .contextual_family_replay import _cached_material, is_non_competitive_tournament
 from .recent_form_replay import _game_margin, _name_key
 
 
@@ -59,6 +59,28 @@ def infer_match_format(match: Mapping[str, Any]) -> str:
             continue
         if value in {3, 5}:
             return f"bo{value}"
+    if (
+        str(match.get("_tour") or match.get("tour")).casefold() == "atp"
+        and str(match.get("tier")).casefold() == "grand slam"
+    ):
+        stage = str(match.get("roundName") or match.get("round") or "").lower().strip()
+        if match.get("isQualifying") is True or "qual" in stage or stage in {
+            "q", "q1", "q2", "q3", "qr1", "qr2", "qr3",
+        }:
+            return "bo3"
+        if stage in {
+            "r128", "r64", "r32", "r16", "qf", "sf", "f", "final",
+            "quarterfinal", "semifinal", "1st round", "2nd round", "3rd round",
+            "4th round", "round of 128", "round of 64", "round of 32", "round of 16",
+        }:
+            return "bo5"
+        # Melbourne's first daytime session can start on 16 Jan UTC.
+        if "australian open" in str(match.get("tournament_name")).casefold():
+            start = pd.to_datetime(match.get("date"), utc=True, errors="coerce")
+            if pd.notna(start):
+                local_day = (start + pd.Timedelta(hours=11)).date()
+                if date(2027, 1, 17) <= local_day <= date(2027, 1, 31):
+                    return "bo5"
     return "bo3"
 
 
@@ -142,6 +164,8 @@ def build_frozen_handicap_evidence(
     ]
     rows: dict[str, list[tuple[bool, float]]] = {"a": [], "b": []}
     for _, match in material.iterrows():
+        if is_non_competitive_tournament(match.get("_tournament")):
+            continue
         if _historical_format(match) != match_format:
             continue
         winner_margin = _game_margin(match.get("_score"), won=True)
