@@ -1794,10 +1794,7 @@ def render_report_html(view: Mapping[str, Any]) -> str:
             else "Sinal contrarian não confirmado"
         )
     elif central_only_opposite:
-        value_copy = (
-            f"Sem Moneyline confirmada · estudar handicaps de "
-            f"{players[model_side]['name']}"
-        )
+        value_copy = "Sem valor confirmado no cenário conservador"
     elif value_side in {"a", "b"}:
         conservative_value = _number(market_review.get("conservative_ev_pct"))
         value_measure = (
@@ -1876,8 +1873,18 @@ def render_report_html(view: Mapping[str, Any]) -> str:
         review = view.get("market_review") or {}
         review_status = review.get("status")
         review_side = str(review.get("candidate_side") or "")
+        components = next((
+            (row.get("context_audit") or {}).get("components") or {}
+            for row in view["families"] if row.get("key") == "structural_strength"
+        ), {})
+        rank = _number(components.get(f"current_rank_{side}"))
+        position = f"n.º {int(rank)}" if rank and rank > 0 and rank.is_integer() else "N/D"
         value_label = (
-            "VALOR CONSERVADOR CONFIRMADO"
+            "SEM COTAÇÃO"
+            if central_ev is None
+            else "EV CONSERVADOR POSITIVO · EM REVISÃO"
+            if review_status == "PLAUSIBILITY_REVIEW" and review_side == side
+            else "VALOR CONSERVADOR CONFIRMADO"
             if (
                 review_status == "CONSERVATIVE_POSITIVE"
                 and review_side == side
@@ -1895,7 +1902,8 @@ def render_report_html(view: Mapping[str, Any]) -> str:
             else "SEM EDGE POSITIVO"
         )
         return f'''<div class="hero-player side-{side}"><div class="portrait">{portrait}</div>
-          <div><h1>{_e(player['name'])}</h1><b>{_pct(player['probability'])} Fenzobot</b>
+          <div><h1>{_e(player['name'])}</h1><small>Ranking {_e(view['tour'])} · {position}</small>
+          <b>{_pct(player['probability'])} Fenzobot</b>
           <small>Fair {fair} · Mercado {odd}</small><em>{value_label}</em></div></div>'''
     return f"""<!doctype html>
 <html lang="pt-PT">
