@@ -433,6 +433,35 @@ class ContextualShadowReportTests(unittest.TestCase):
         self.assertIn("Valor de preço: Beta Player", html)
         self.assertIn("HANDICAPS DE BETA PLAYER · POSITIVOS", html)
 
+    def test_conservative_edge_with_regular_margin_can_survive_review(self):
+        prediction = copy.deepcopy(observation())
+        families = prediction["contextual_shadow"]["families"]
+        families[0].update(key="recent_form", data_state="OBSERVED", context_audit={
+            "tier_win_credit": {
+                "a_ledger": [{"category_points": 500}],
+                "b_ledger": [{"category_points": 250}],
+            }
+        })
+        families[1].update(key="structural_strength", data_state="OBSERVED")
+        quote = {**market(), "odds": {"a": 1.80, "b": 2.00},
+                 "market_probability_devig": {"a": 2 / 3.8, "b": 1.8 / 3.8}}
+        prediction["contextual_shadow"]["probability_interval_90_model_a"] = [0.58, 0.66]
+        view = report.build_report_view_model(prediction, quote)
+        self.assertEqual(view["market_review"]["status"], "CONSERVATIVE_POSITIVE")
+        self.assertEqual(view["players"]["a"]["probability"], 0.62)
+        credit = families[0]["context_audit"]["tier_win_credit"]
+        credit["b_ledger"] = [{"category_points": 100}, {"category_points": 500, "competition_level": "d"}]
+        view = report.build_report_view_model(prediction, quote)
+        self.assertEqual(view["market_review"]["status"], "PLAUSIBILITY_REVIEW")
+
+    def test_gap_boundary_applies_to_both_sides(self):
+        for p, q in ((0.62, 0.52), (0.38, 0.48)):
+            result = report._market_plausibility(
+                model_probability_a=p, market_probability_a=q,
+                interval_a=[p - 0.04, p + 0.04], primary_comparable=True,
+            )
+            self.assertTrue(result["requires_manual_review"])
+
     def test_market_outside_model_interval_quarantines_green_signal(self):
         prediction = copy.deepcopy(observation())
         quote = {
