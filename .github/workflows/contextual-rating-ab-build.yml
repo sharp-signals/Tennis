@@ -59,7 +59,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .tmp/contextual-rating-replay
-          key: contextual-rating-replay-v9-${{ hashFiles('src/contextual_family_replay.py', 'src/contextual_family_methodology.py') }}
+          key: contextual-rating-replay-v10-${{ hashFiles('src/contextual_family_replay.py', 'src/contextual_family_methodology.py', 'src/fetch_data.py') }}
       - name: Construir replay histórico uma vez
         run: |
           if [ ! -f .tmp/contextual-rating-replay/atp.jsonl.gz ] || [ ! -f .tmp/contextual-rating-replay/wta.jsonl.gz ]; then

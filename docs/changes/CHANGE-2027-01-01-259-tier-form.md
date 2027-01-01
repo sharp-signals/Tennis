@@ -54,3 +54,11 @@ o jogador Challenger é favorito. Identificar os dois testes A/B pela nova
 referência e pelo novo identificador de configuração, sem refit dos candidatos.
 Reversão pelo revert integral da mudança, mantendo separados os registos
 de cada geração. Sem autorização para execução real.
+
+## Mudança de ano
+
+Em 01/01/2027 o build da main e o da PR falharam na promoção estrutural
+ATP. A origem publicou dados ongoing sem o ficheiro anual. O replay
+usava nove anos em vez de dez. Recuperar o ano anterior à janela apenas
+nos circuitos sem arquivo do ano corrente, preservar ongoing e invalidar
+a cache de replay alterada. O teste de promoção mantém o critério original.

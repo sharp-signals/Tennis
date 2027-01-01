@@ -3021,6 +3021,7 @@ def _load_tennismylife(
 
     main_years = 0
     challenger_years = 0
+    missing_current_main = missing_current_challenger = False
     for offset in range(HISTORY_YEARS_TO_LOAD):
         year = current_year - offset
         name = f"{year}.csv" if tour == "atp" else f"{year}_wta.csv"
@@ -3028,11 +3029,24 @@ def _load_tennismylife(
             print(f"[aviso] TennisMyLife não tem ficheiro para o ano {year} — a saltar.")
         if load_file(name, "main"):
             main_years += 1
+        elif offset == 0:
+            missing_current_main = True
 
         if include_challenger:
             challenger_name = f"{year}_challenger.csv"
             if load_file(challenger_name, "challenger"):
                 challenger_years += 1
+            elif offset == 0:
+                missing_current_challenger = True
+
+    # A season may start in ongoing before the annual archive exists.
+    # Keep one more complete year only for the affected circuit.
+    prior_year = current_year - HISTORY_YEARS_TO_LOAD
+    if missing_current_main:
+        prior_file = f"{prior_year}.csv" if tour == "atp" else f"{prior_year}_wta.csv"
+        main_years += int(load_file(prior_file, "main"))
+    if missing_current_challenger:
+        challenger_years += int(load_file(f"{prior_year}_challenger.csv", "challenger"))
 
     ongoing_files = (
         [
