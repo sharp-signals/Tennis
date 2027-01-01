@@ -64,6 +64,14 @@ def _effective_recent_form_trace(
             item["effective_logit_contribution"] = fitted * modifier_ratio
         else:
             item["effective_logit_contribution"] = fitted
+    if "transfer_logit" in governance:
+        result["features"].append({
+            "key": "atp_short_sample_v1" if governance.get("short_sample") else "atp_transfer_v1",
+            "missing": False,
+            "raw_value": governance["transfer_logit"] if governance.get("short_sample") else governance["transfer_margin"],
+            "effective_logit_contribution": governance["transfer_logit"],
+            "logit_contribution": governance["transfer_logit"],
+        })
     result["pricing_governance"] = dict(governance)
     return result
 

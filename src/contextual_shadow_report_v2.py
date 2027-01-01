@@ -843,6 +843,8 @@ _FEATURE_LABELS = {
     "contextual_recent_competitiveness_main_v7": "Competitividade · circuito principal",
     "contextual_recent_win_quality_main_v7": "Vitórias de qualidade · circuito principal",
     "contextual_recent_tier_win_credit_v7": "Crédito das vitórias pela categoria",
+    "atp_transfer_v1": "Transição Challenger → ATP · nível e adversários",
+    "atp_short_sample_v1": "Ajuste por poucos jogos comparáveis · ATP e Challenger",
     "contextual_recent_circuit_downshift_v8": "Mudança recente de nível competitivo",
     "contextual_structural_material_rank_core_v6": "Distância material de ranking",
     "contextual_structural_representative_rank_core_v6": "Ranking representativo",
@@ -1040,6 +1042,18 @@ def _tier_win_credit_html(
             '</div>'
         )
     notes = []
+    if (context.get("pricing_governance") or {}).get("short_sample"):
+        notes.append(
+            "Num dos níveis, só um jogador tem resultados ou margens de jogos disponíveis. "
+            "Com menos de seis encontros, essa diferença recebe menos peso."
+        )
+    if audit.get("form_transfer"):
+        notes.append(
+            "Transição Challenger → ATP ativa. Nos últimos 90 dias, um jogador "
+            "só tem experiência Challenger nos quadros principais analisados. "
+            "O ajuste pondera os resultados pela categoria, pelo ranking dos "
+            "adversários e pela data de cada jogo."
+        )
     for key, label in (("main", "circuito principal"), ("challenger", "Challenger")):
         if bool(counts["a"][key]) != bool(counts["b"][key]):
             side = "a" if counts["a"][key] else "b"

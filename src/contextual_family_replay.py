@@ -382,6 +382,52 @@ def _shrunk_recent_value(
     return float(value) * reliability, sample
 
 
+def _atp_transfer_weight(row: dict[str, Any]) -> float:
+    """Scale signed performance, never add a fixed bonus for entering an event."""
+    level = _competition_strength(row.get("competition_level"))
+    if "challenger" in str(row.get("competition_scope")).casefold() or level == 0:
+        return 0.35
+    stage = str(row.get("round") or "").upper().strip()
+    if stage in {"Q1", "Q2", "Q3", "Q", "QUALIFYING"}:
+        return 0.60 if level == 4 else 0.50
+    return {1: 0.80, 2: 0.90, 3: 1.0, 4: 1.0}.get(level, 1.0)
+
+
+def _atp_transfer(
+    a: list[dict[str, Any]], b: list[dict[str, Any]], cutoff: date,
+) -> dict[str, float] | None:
+    """Only compare a pure Challenger window with an established ATP sample."""
+    audit = {}
+    profiles = set()
+    for side, games in (("a", a), ("b", b)):
+        main = challenger = ranked = 0
+        score = 0.0
+        for game in games:
+            level = str(game.get("competition_level") or "").lower()
+            weight = _atp_transfer_weight(game)
+            if weight == 0.35:
+                challenger += 1
+            elif level == "d" or _competition_strength(level) is None:
+                continue
+            elif weight >= 0.8:
+                main += 1
+            rank = game.get("opponent_rank")
+            if rank is None or not math.isfinite(rank) or rank <= 0:
+                continue
+            ranked += 1
+            # Residual against a common top-100 reference, not a match price.
+            residual = float(game["won"]) - rank / (100.0 + rank)
+            score += weight * residual * 2 ** (-(cutoff - game["event_date"]).days / 60)
+        if ranked < 6:
+            return None
+        if challenger >= 6 and main == 0:
+            profiles.add("challenger")
+        if main >= 6 and main >= 0.6 * (main + challenger):
+            profiles.add("atp")
+        audit[side] = score / 6.0
+    return audit if len(profiles) == 2 else None
+
+
 def _tier_recent_summary(
     observations: list[dict[str, Any]], *, cutoff: date,
 ) -> dict[str, float | int | None]:
@@ -662,6 +708,11 @@ def _tier_reliable_recent_features(
         "a_ledger": tier_credit_ledger_a,
         "b_ledger": tier_credit_ledger_b,
     }
+    if universe == "atp" and _competition_strength(target_level) in {1, 2, 3, 4}:
+        transfer = _atp_transfer(recent_a, recent_b, cutoff)
+        if transfer:
+            audit["tier_win_credit"]["form_transfer"] = transfer
+            result["atp_transfer_v1"] = transfer["a"] - transfer["b"]
     downshift_a, downshift_audit_a = _recent_circuit_downshift(
         observations_a, cutoff=cutoff,
     )
