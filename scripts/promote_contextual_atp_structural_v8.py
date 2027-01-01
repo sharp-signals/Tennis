@@ -24,6 +24,7 @@ from scripts.compare_contextual_family_combinations_v5 import (
     _augment_pooled_main_features,
     _read_replay,
 )
+from scripts.contextual_promotion import PromotionDeclined, validate_holdout
 from src.contextual_family_calibration import _metrics, _paired_probability_gain
 from src.contextual_family_combination_v2 import _fit_family_bundle
 from src.contextual_family_combination_v18 import (
@@ -136,8 +137,9 @@ def build_atp_candidate(
         "paired_gain": paired,
         "market_used": False,
     }
+    validate_holdout(audit)
     if paired["status"] != "SUPPORTED":
-        raise RuntimeError("ATP_STRUCTURAL_V8_PROMOTION_NOT_SUPPORTED")
+        raise PromotionDeclined("ATP_STRUCTURAL_V8_PROMOTION_NOT_SUPPORTED", audit)
     candidate["status"] = "ATP_STRUCTURAL_V8_CHRONOLOGICALLY_SUPPORTED"
     candidate["realized_hierarchy"]["atp_structural_profile_audit"] = audit
     candidate["holdout"]["atp_structural_v8"] = audit["candidate"]

@@ -14,6 +14,8 @@ on:
       - "scripts/build_contextual_family_combination_v18.py"
       - "scripts/audit_contextual_existing_feature_ablation.py"
       - "scripts/promote_contextual_atp_structural_v8.py"
+      - "scripts/contextual_promotion.py"
+      - "scripts/select_contextual_atp_release.py"
       - "scripts/promote_contextual_atp_serve_return_v2.py"
       - "scripts/calibrate_contextual_uncertainty_v18.py"
       - "scripts/run_contextual_shadow_v2.py"
@@ -84,16 +86,12 @@ jobs:
             --replay-input-dir .tmp/contextual-rating-replay \
             --baseline-contract data/models/contextual-family-combination-v17.json \
             --output .tmp/v18/contextual-family-combination-v18-baseline.json
-          python -m scripts.promote_contextual_atp_structural_v8 \
-            --replay-dir .tmp/contextual-rating-replay \
-            --baseline .tmp/v18/contextual-family-combination-v18-baseline.json \
-            --frozen-wta-contract .tmp/v18/contextual-family-combination-v18-frozen-wta.json \
-            --output .tmp/v18/contextual-family-combination-v18-structural.json
-          python -m scripts.promote_contextual_atp_serve_return_v2 \
-            --replay-dir .tmp/contextual-rating-replay \
-            --baseline .tmp/v18/contextual-family-combination-v18-structural.json \
-            --frozen-wta-contract .tmp/v18/contextual-family-combination-v18-frozen-wta.json \
-            --output .tmp/v18/contextual-family-combination-v18.json
+      - name: Validar promoções ATP
+        id: selection
+        run: python -m scripts.select_contextual_atp_release
+      - name: Recalibrar apenas com as duas promoções aprovadas
+        if: steps.selection.outputs.promote == 'true'
+        run: |
           python -m scripts.calibrate_contextual_uncertainty_v18 \
             --replay-input-dir .tmp/contextual-rating-replay \
             --combination-contract .tmp/v18/contextual-family-combination-v18.json \
@@ -101,7 +99,8 @@ jobs:
             --output .tmp/v18/contextual-probability-uncertainty-v18.json
           cp .tmp/v18/contextual-family-combination-v18.json data/models/
           cp .tmp/v18/contextual-probability-uncertainty-v18.json data/models/
-          python -m scripts.export_fenzobot_contextual_release
+      - name: Exportar release selecionado
+        run: python -m scripts.export_fenzobot_contextual_release
       - name: Congelar candidatos A/B sobre o release exportado
         run: |
           python -m scripts.build_contextual_rating_ab_v1 \

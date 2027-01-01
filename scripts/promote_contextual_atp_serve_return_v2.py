@@ -23,6 +23,7 @@ from scripts.compare_contextual_family_combinations_v5 import (
     _augment_pooled_main_features,
     _read_replay,
 )
+from scripts.contextual_promotion import PromotionDeclined, validate_holdout
 from src.contextual_family_calibration import (
     _metrics,
     _paired_probability_gain,
@@ -153,8 +154,9 @@ def build_atp_candidate(
         "paired_gain": paired,
         "market_used": False,
     }
+    validate_holdout(audit)
     if not _promotion_supported(paired, baseline_metrics, candidate_metrics):
-        raise RuntimeError("ATP_SERVE_RETURN_V2_PROMOTION_NOT_SUPPORTED")
+        raise PromotionDeclined("ATP_SERVE_RETURN_V2_PROMOTION_NOT_SUPPORTED", audit)
     candidate["status"] = "ATP_SERVE_RETURN_V2_CHRONOLOGICALLY_SUPPORTED"
     candidate["realized_hierarchy"]["atp_serve_return_v2_audit"] = audit
     candidate["holdout"]["atp_serve_return_v2"] = candidate_metrics

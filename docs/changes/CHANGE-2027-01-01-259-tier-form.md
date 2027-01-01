@@ -62,3 +62,9 @@ ATP. A origem publicou dados ongoing sem o ficheiro anual. O replay
 usava nove anos em vez de dez. Recuperar o ano anterior à janela apenas
 nos circuitos sem arquivo do ano corrente, preservar ongoing e invalidar
 a cache de replay alterada. O teste de promoção mantém o critério original.
+
+O novo replay com dez anos continuou sem aprovar a promoção. Se a avaliação
+estatística válida recusar qualquer das duas etapas ATP, conservar em conjunto
+os contratos versionados de combinação e incerteza. Registar o motivo e as
+métricas em promotion-decision.json e no resumo. Erros técnicos continuam
+fatais. Exportação, A/B e verificações de integridade continuam obrigatórios.
