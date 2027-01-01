@@ -449,7 +449,25 @@ class ContextualShadowReportTests(unittest.TestCase):
         self.assertIsNone(view["market_review"]["handicap"])
         html = report.render_report_html(view)
         self.assertIn("Edge retido para revisão de plausibilidade", html)
+        self.assertIn("EV CONSERVADOR POSITIVO · EM REVISÃO", html)
+        self.assertNotIn("EDGE CENTRAL NÃO CONFIRMADO", html)
         self.assertIn("Sem valor confirmado", html)
+
+    def test_header_uses_current_rank_by_side_only(self):
+        view = report.build_report_view_model(observation())
+        view["families"].append({
+            **view["families"][0], "key": "structural_strength",
+            "context_audit": {"components": {
+                "current_rank_a": 181.0, "current_rank_b": 56,
+                "observed_peak_rank_b": 22,
+            }},
+        })
+        html = report.render_report_html(view)
+        self.assertIn("Alpha Player</h1><small>Ranking ATP · n.º 181", html)
+        self.assertIn("Beta Player</h1><small>Ranking ATP · n.º 56", html)
+        self.assertIn("SEM COTAÇÃO", html)
+        view["families"][-1]["context_audit"]["components"].pop("current_rank_b")
+        self.assertIn("Beta Player</h1><small>Ranking ATP · N/D", report.render_report_html(view))
 
     def test_calibrated_and_family_stress_ranges_are_visually_separate(self):
         prediction = copy.deepcopy(observation())
