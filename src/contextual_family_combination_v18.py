@@ -105,6 +105,31 @@ def govern_v18_family_contributions(
     }
 
 
+def _short_sample_row(row):
+    """Recalculate unsupported margins on a six-match reliability scale."""
+    audit = row.get("candidate_equation_audit") or {}
+    buckets = (audit.get("recent_form_tier_reliable_v5") or {}).get("buckets") or {}
+    if not any(
+        buckets.get("main", {}).get("result", {}).get(side + "_sample") == 0
+        and (buckets.get("challenger", {}).get("result", {}).get(side + "_sample") or 0) >= 6
+        and (buckets.get("main", {}).get("result", {}).get(other + "_sample") or 0) > 0
+        for side, other in (("a", "b"), ("b", "a"))
+    ):
+        return None
+    changes = {}
+    for group, suffix, prior in (("main", "main_v7", 2), ("challenger", "challenger_v5", 4)):
+        for metric in ("result", "competitiveness"):
+            key = f"contextual_recent_{metric}_{suffix}"
+            sample = buckets[group].get(metric) or {}
+            left, right = sample.get("a_sample"), sample.get("b_sample")
+            value = row["features"].get(key)
+            if left is None or right is None or value is None:
+                continue
+            if min(left, right) == 0 and 0 < max(left, right) < 6:
+                changes[key] = value * max(prior, left, right) / 6
+    return {**row, "features": {**row["features"], **changes}} if changes else None
+
+
 def predict_contextual_combination_v18(
     rows: list[dict[str, Any]], *, universe: str, contract: dict[str, Any],
 ) -> dict[str, Any]:
@@ -153,6 +178,29 @@ def predict_contextual_combination_v18(
                     recent_governance["opposing_modifier_cap"]
                 ),
             )
+            transfer = row["features"].get("atp_transfer_v1")
+            short = _short_sample_row(row) if universe == "atp" and transfer is None else None
+            if universe == "atp" and recent_signal is not None and (transfer is not None or short):
+                # Adjust the Challenger balance slope (~0.109 vs ~0.093 on
+                # main tour) and add a tier/quality residual before hierarchy.
+                if short:
+                    revised, _ = govern_recent_form_signal(
+                        short, model["runtime_family_models"]["recent_form"],
+                        result_weight_floor=recent_governance["result_weight_floor"],
+                        opposing_modifier_cap=recent_governance["opposing_modifier_cap"],
+                    )
+                    adjustment = revised - recent_signal
+                    recent_audit["short_sample"] = True
+                else:
+                    balance = row["features"].get("contextual_recent_result_challenger_v5") or 0
+                    adjustment = 0.27 * float(transfer) - 0.035 * float(balance)
+                if adjustment * recent_signal < 0:
+                    cap = recent_governance["opposing_modifier_cap"] * abs(recent_signal)
+                    adjustment = max(-cap, min(cap, adjustment))
+                adjustment = max(-0.15, min(0.15, adjustment))
+                recent_signal += adjustment
+                recent_audit["transfer_logit"] = adjustment
+                recent_audit["transfer_margin"] = transfer
             family_signals["recent_form"] = recent_signal
         row["family_probabilities"] = {
             family: (_sigmoid(signal) if signal is not None else None)

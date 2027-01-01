@@ -15,7 +15,7 @@ from src.contextual_family_replay import (
 
 GLOBAL_RELEASE_ID = "FENZOBOT_CONTEXTUAL_2026_11"
 RELEASE_SLUG = "fenzobot-contextual-2026-11"
-RUNTIME_GENERATION = 23
+RUNTIME_GENERATION = 24
 COMBINATION_VERSION = "contextual-family-combination-v18-unanimous-consensus"
 CALIBRATION_VERSION = "contextual-probability-uncertainty-v18"
 ACCEPTED_HISTORICAL_RELEASES = [
@@ -139,6 +139,12 @@ ACCEPTED_HISTORICAL_RELEASES = [
             "60a065a30f1b09627889e5f09639299cc8bee8050505bb2c6e1da8a8eeec67b6"
         ),
     },
+    {
+        "runtime_generation": 23,
+        "configuration_fingerprint": (
+            "78e0d1874b5d039bb51e626bddb274282020b01129ac67d1c4bc9138208741e8"
+        ),
+    },
 ]
 
 
@@ -184,6 +190,7 @@ def build_release(
         "probability_calibration": CALIBRATION_VERSION,
         "noncompetitive_event_policy": NON_COMPETITIVE_EVENT_POLICY_VERSION,
         "runtime_generation": RUNTIME_GENERATION,
+        "recent_form_transfer": "atp-tier-performance-v1",
     }
     manifest_material = {
         "global_release_id": GLOBAL_RELEASE_ID,

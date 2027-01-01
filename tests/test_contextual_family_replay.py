@@ -444,6 +444,74 @@ def test_main_tour_form_is_separate_from_challenger_form_and_uses_all_rows():
     assert target["samples"]["surface_a"] == 1
 
 
+def test_transfer_changes_the_price_and_respects_the_tier_and_orientation():
+    from src.fenzobot_contextual_runtime import load_contract, predict_fenzobot_contextual
+    from src.contextual_family_replay import _atp_transfer_weight
+
+    def row_for(level, n=6, reverse=False, tour="atp"):
+        frame = pd.DataFrame([
+            _match(f"2026100{i}", name, f"Opponent {name} {i}",
+                   competition_scope=scope, competition_level=source)
+            for name, scope, source in (
+                ("Alpha", "challenger", "C"), ("Beta", "main", level),
+            )
+            for i in range(1, n + 1)
+        ])
+        frame["round"] = "R32"
+        a, b = ("Beta", "Alpha") if reverse else ("Alpha", "Beta")
+        return build_contextual_target_row(
+            frame, universe=tour, player_a=a, player_b=b,
+            cutoff=pd.Timestamp("2026-10-10").date(), surface="Hard",
+            rank_a=50 if reverse else 150, rank_b=150 if reverse else 50,
+            target_tier="250",
+        )
+
+    key = "atp_transfer_v1"
+    row = row_for("250")
+    margin = row["features"][key]
+    assert 0 > margin > row_for("500")["features"][key] > row_for("M")["features"][key]
+    # Provider order is normalized to alphabetical model order.
+    assert row_for("250", reverse=True)["features"][key] == margin
+    assert key not in row_for("250", n=5)["features"]
+    assert key not in row_for("250", tour="wta")["features"]
+    assert _atp_transfer_weight({"competition_level": "G", "round": "Q2"}) == .60
+    contract = load_contract()
+    after = predict_fenzobot_contextual(row, contract, universe="atp")
+    row["features"].pop(key)
+    before = predict_fenzobot_contextual(row, contract, universe="atp")
+    assert after["probability_model_a"] < before["probability_model_a"]
+    assert after["fair_odd_model_a"]["central"] > before["fair_odd_model_a"]["central"]
+    trace = after["families"][0]["internal_trace"]["features"]
+    assert trace[-1]["key"] == key and trace[-1]["effective_logit_contribution"] < 0
+
+
+def test_short_main_sample_cannot_give_full_credit_against_a_challenger_only_player():
+    from src.contextual_family_combination_v18 import _short_sample_row
+    from src.fenzobot_contextual_runtime import load_contract, predict_fenzobot_contextual
+
+    frame = pd.DataFrame([
+        _match(f"2026100{i}", "Alpha", f"Other {i}", competition_scope="challenger",
+               competition_level="C") for i in range(1, 7)
+    ] + [
+        _match("20261001", "Other 7", "Beta", competition_scope="main", competition_level="M"),
+        _match("20261002", "Other 8", "Beta", competition_scope="main", competition_level="250"),
+    ])
+    row = build_contextual_target_row(
+        frame, universe="atp", player_a="Alpha", player_b="Beta",
+        cutoff=pd.Timestamp("2026-10-10").date(), surface="Hard",
+        rank_a=181, rank_b=56, target_tier="250",
+    )
+    key = "contextual_recent_result_main_v7"
+    assert row["features"][key] == 1
+    assert _short_sample_row(row)["features"][key] == 1 / 3
+    prediction = predict_fenzobot_contextual(row, load_contract(), universe="atp")
+    trace = prediction["families"][0]["internal_trace"]["features"]
+    assert trace[-1]["key"] == "atp_short_sample_v1"
+    assert -.15 <= trace[-1]["effective_logit_contribution"] < 0
+    row["candidate_equation_audit"]["recent_form_tier_reliable_v5"]["buckets"]["main"]["result"]["a_sample"] = 1
+    assert _short_sample_row(row) is None
+
+
 def test_recent_tier_win_credit_values_masters_run_above_challenger_run():
     rows = pd.DataFrame([
         _match("20261001", "Ruud", "A", winner_rank=10, loser_rank=40,

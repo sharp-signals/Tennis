@@ -32,6 +32,21 @@ class ChallengerHistoryCoverageTests(unittest.TestCase):
         fetch_data._HISTORY_CACHE.clear()
         fetch_data._NAME_INDEX_CACHE.clear()
 
+    def test_annual_rollover_is_independent_for_each_tour(self):
+        year = datetime.now(timezone.utc).year
+        for tour, suffix in (("atp", ""), ("wta", "_wta")):
+            names = [f"{year - 1}{suffix}.csv", f"{year}_challenger.csv",
+                     f"{year - 1}_challenger.csv"]
+            def get(url, **kwargs):
+                if url == fetch_data.TENNISMYLIFE_FILES_ENDPOINT:
+                    return _Response(json_body={"files": [{"name": n, "url": n} for n in names]})
+                return _Response(text=f"winner_name,loser_name,tourney_date,score\n{url},Beta,20260101,6-3 6-3\n")
+            with patch.object(fetch_data, "HISTORY_YEARS_TO_LOAD", 1), patch.object(
+                fetch_data.requests, "get", side_effect=get
+            ), patch.dict("os.environ", {"TENNISMYLIFE_CACHE_DIR": ""}):
+                result = fetch_data._load_tennismylife(tour, include_challenger=tour == "atp")
+            self.assertEqual(set(result["_history_source_file"]), set(names[:2 if tour == "atp" else 1]))
+
     def test_loader_combines_tags_and_deduplicates_challenger_history(self):
         year = datetime.now(timezone.utc).year
         listing = {
