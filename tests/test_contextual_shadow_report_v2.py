@@ -454,6 +454,24 @@ class ContextualShadowReportTests(unittest.TestCase):
         view = report.build_report_view_model(prediction, quote)
         self.assertEqual(view["market_review"]["status"], "PLAUSIBILITY_REVIEW")
 
+    def test_unilateral_samples_and_both_review_reasons_are_visible(self):
+        prediction = copy.deepcopy(observation())
+        recent = prediction["contextual_shadow"]["families"][0]
+        recent["context_audit"] = {"tier_win_credit": {
+            "a_ledger": [{"category_points": 500, "won": False}],
+            "b_ledger": [{"competition_level": "c", "won": True},
+                         {"competition_level": "d", "category_points": 500, "won": False}],
+        }}
+        view = report.build_report_view_model(prediction, market())
+        html = report.render_report_html(view)
+        self.assertIn("limite de revisão de 10 p.p.", html)
+        self.assertIn("Falta evidência numa família principal", html)
+        detail = report._tier_win_credit_html(recent["context_audit"], view["players"])
+        self.assertIn("Circuito principal · 0 V · 1 D", detail)
+        self.assertIn("Challenger · 1 V · 0 D", detail)
+        self.assertIn("Outros · 0 V · 1 D", detail)
+        self.assertIn("Só há jogos de Beta Player no Challenger", detail)
+
     def test_gap_boundary_applies_to_both_sides(self):
         for p, q in ((0.62, 0.52), (0.38, 0.48)):
             result = report._market_plausibility(

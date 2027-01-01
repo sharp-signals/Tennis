@@ -211,6 +211,15 @@ def _player_image_url(tour: Any, player_id: Any, name: Any) -> str | None:
 MARKET_REVIEW_GAP_PP = 10.0
 
 
+def _recent_circuit(game: Mapping[str, Any]) -> str:
+    level = str(game.get("competition_level") or "").lower()
+    if "challenger" in level or level == "c":
+        return "challenger"
+    if level != "d" and (_number(game.get("category_points")) or 0) >= 250:
+        return "main"
+    return "other"
+
+
 def _primary_comparison_available(families: list[dict[str, Any]]) -> bool:
     primary = {row["key"]: row for row in families}
     for key in ("recent_form", "structural_strength"):
@@ -219,8 +228,7 @@ def _primary_comparison_available(families: list[dict[str, Any]]) -> bool:
     credit = primary["recent_form"]["context_audit"].get("tier_win_credit") or {}
     return all(
         any(
-            (_number(game.get("category_points")) or 0) >= 250
-            and str(game.get("competition_level") or "").lower() != "d"
+            _recent_circuit(game) == "main"
             for game in credit.get(f"{side}_ledger") or []
         )
         for side in ("a", "b")
@@ -254,11 +262,11 @@ def _market_plausibility(
     # Positive conservative EV at a bookmaker with margin already implies
     # the no-vig market lies outside the interval. Use a separate safety gate.
     gap_pp = 100.0 * abs(market_probability - model_probability)
+    large_gap = round(gap_pp, 9) >= MARKET_REVIEW_GAP_PP
     return {
         "status": "OUTSIDE_MODEL_INTERVAL",
-        "requires_manual_review": (
-            not primary_comparable or round(gap_pp, 9) >= MARKET_REVIEW_GAP_PP
-        ),
+        "requires_manual_review": not primary_comparable or large_gap,
+        "large_gap": large_gap,
         "primary_comparable": primary_comparable,
         "review_gap_pp": MARKET_REVIEW_GAP_PP,
         "market_side": market_side,
@@ -984,8 +992,19 @@ def _tier_win_credit_html(
     if not isinstance(audit, Mapping) or not audit:
         return ""
     columns = []
+    counts = {}
     for side in ("a", "b"):
         ledger = audit.get(f"{side}_ledger") or []
+        counts[side] = {}
+        circuits = []
+        for key, label in (("main", "Circuito principal"), ("challenger", "Challenger"), ("other", "Outros")):
+            games = [g for g in ledger if isinstance(g, Mapping) and _recent_circuit(g) == key]
+            counts[side][key] = len(games)
+            if not games and key == "other":
+                continue
+            won = sum(bool(g.get("won")) for g in games)
+            record = f"{won} V · {len(games) - won} D" if games else "sem jogos registados"
+            circuits.append(f"<small>{label} · {record}</small>")
         wins = [
             row for row in ledger
             if isinstance(row, Mapping) and bool(row.get("won"))
@@ -1015,10 +1034,20 @@ def _tier_win_credit_html(
             '<div class="tier-credit-player">'
             f'<div class="tier-credit-player-head"><b>{_e(players[side]["name"])}</b>'
             f'<strong>{credit:.1f}/100</strong><small>'
-            f'{len(wins)} vitórias · {sample} jogos no denominador</small></div>'
+            f'{len(wins)} vitórias · {sample} jogos no denominador</small>'
+            f'{"".join(circuits)}</div>'
             f'{"".join(rows) if rows else "<p>Sem vitórias com crédito nesta janela.</p>"}'
             '</div>'
         )
+    notes = []
+    for key, label in (("main", "circuito principal"), ("challenger", "Challenger")):
+        if bool(counts["a"][key]) != bool(counts["b"][key]):
+            side = "a" if counts["a"][key] else "b"
+            notes.append(
+                f'Só há jogos de {_e(players[side]["name"])} no {label}. '
+                'Nos resultados e na competitividade desse nível, o modelo usa uma referência neutra para o outro jogador.'
+            )
+    warning = f'<p class="tier-credit-note">{" ".join(notes)}</p>' if notes else ""
     return (
         '<div class="tier-credit-history"><div class="h2h-history-head">'
         '<div><b>Como foi calculado o crédito pela categoria</b>'
@@ -1028,7 +1057,7 @@ def _tier_win_credit_html(
         'e perde peso com o tempo. As derrotas valem zero, mas continuam no '
         'denominador. A ronda e o adversário são mostrados para auditoria; não '
         'alteram este subpeso.</p>'
-        f'<div class="tier-credit-grid">{"".join(columns)}</div></div>'
+        f'{warning}<div class="tier-credit-grid">{"".join(columns)}</div></div>'
     )
 
 
@@ -1684,11 +1713,12 @@ def render_report_html(view: Mapping[str, Any]) -> str:
     plausibility = market.get("plausibility") or {}
     plausibility_html = ""
     if plausibility.get("requires_manual_review"):
-        reason = (
-            "A comparação das duas famílias principais está incompleta."
-            if not plausibility.get("primary_comparable")
-            else f"A diferença atingiu o limite de revisão de {MARKET_REVIEW_GAP_PP:g} p.p."
-        )
+        reasons = []
+        if not plausibility.get("primary_comparable"):
+            reasons.append("Falta evidência numa família principal ou um dos jogadores não tem jogos recentes no circuito principal.")
+        if plausibility.get("large_gap"):
+            reasons.append(f"A diferença atingiu o limite de revisão de {MARKET_REVIEW_GAP_PP:g} p.p.")
+        reason = " ".join(reasons)
         market_side = plausibility.get("market_side")
         market_name = players.get(str(market_side), {}).get("name")
         plausibility_html = f"""
