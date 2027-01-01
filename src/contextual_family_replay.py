@@ -10,6 +10,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 import math
+import re
 import threading
 from typing import Any, Mapping
 import weakref
@@ -1145,7 +1146,10 @@ NON_COMPETITIVE_EVENT_MARKERS = (
 
 def is_non_competitive_tournament(value: Any) -> bool:
     """Return whether an event is factual-only and has zero pricing impact."""
-    normalized = str(value or "").strip().casefold()
+    normalized = str(value).strip().casefold()
+    # Product exclusion independent of official ranking points or feed tier.
+    if re.search(r"\bunited[\W_]*cup\b", normalized):
+        return True
     return any(marker in normalized for marker in NON_COMPETITIVE_EVENT_MARKERS)
 
 

@@ -19,6 +19,17 @@ from .contextual_surface_ledger import SURFACE_CONTEXTS, exact_surface_context
 
 SCHEMA_VERSION = 1
 
+JANUARY_2027_OUTDOOR = {
+    "brisbane international", "brisbane international brisbane",
+    "brisbane international presented by anz", "brisbane",
+    "hong kong tennis open hong kong", "bank of china hong kong tennis open",
+    "asb classic", "asb classic auckland", "auckland",
+    "adelaide international", "adelaide international adelaide", "adelaide",
+    "hobart international", "hobart international hobart", "hobart",
+    "australian open", "australian open melbourne",
+    "canberra challenger", "canberra international",
+}
+
 # User-confirmed ATP calendar for 2026.  The year is part of the key on
 # purpose: Lyon 2026 is indoor, while historical Lyon editions must not be
 # reclassified without their own season-specific evidence.
@@ -91,7 +102,12 @@ def season_registry_context(
     tournament: Any, *, event_date: Any,
 ) -> str | None:
     """Resolve only explicitly registered tournament-season facts."""
-    if _year(event_date) != 2026:
+    year = _year(event_date)
+    if year == 2027 and pd.Timestamp(event_date).month == 1:
+        if normalize_tournament_name(tournament) in JANUARY_2027_OUTDOOR:
+            return "hard_outdoor"
+        return None
+    if year != 2026:
         return None
     name = normalize_tournament_name(tournament)
     if name in ATP_2026_INDOOR_TOURNAMENTS:

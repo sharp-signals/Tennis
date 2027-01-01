@@ -144,7 +144,7 @@ def _model_player_id(
 
 def _provider_h2h_override(
     *, tour: str, player_a_id: Any, player_b_id: Any,
-    current_surface: Any, cutoff: datetime,
+    current_surface: Any, cutoff: datetime, current_context: str | None = None,
 ) -> dict[str, Any] | None:
     """Build a transparent competitive H2H sample from the factual endpoint."""
     if player_a_id is None or player_b_id is None:
@@ -158,7 +158,7 @@ def _provider_h2h_override(
     )
     if not matches:
         return None
-    current_context = exact_surface_context(current_surface)
+    current_context = current_context or exact_surface_context(current_surface)
     eligible = []
     excluded = []
     surface_rows = []
@@ -181,7 +181,7 @@ def _provider_h2h_override(
         tournament = row.get("tournament") or {}
         tournament_name = str(
             row.get("tournament_name") or row.get("tournamentName")
-            or (tournament.get("name") if isinstance(tournament, Mapping) else "")
+            or (tournament.get("name") if isinstance(tournament, Mapping) else tournament)
             or ""
         ).strip()
         surface = row.get("surface") or row.get("court")
@@ -208,7 +208,9 @@ def _provider_h2h_override(
         eligible.append(row)
         if (
             current_context is not None
-            and exact_surface_context(surface) == current_context
+            and exact_surface_context(
+                surface, indoor=row.get("indoor"), venue=row.get("venue_context"),
+            ) == current_context
         ):
             surface_rows.append(row)
     if not eligible:
@@ -247,6 +249,18 @@ def _provider_h2h_override(
             reverse=True,
         ),
     }
+
+
+def _competitive_history(frame):
+    if frame is None:
+        return frame
+    for column in ("tourney_name", "tournament_name", "Tournament"):
+        if column in frame:
+            names = frame[column]
+            excluded = [name for name in names.dropna().unique()
+                        if is_non_competitive_tournament(name)]
+            return frame.loc[~names.isin(excluded)] if excluded else frame
+    return frame
 
 
 def build_match_observation(
@@ -324,6 +338,7 @@ def build_match_observation(
     row = apply_h2h_override(row, _provider_h2h_override(
         tour=tour, player_a_id=model_a_id, player_b_id=model_b_id,
         current_surface=match.get("surface"), cutoff=start,
+        current_context=(row.get("diagnostics") or {}).get("surface_context"),
     ))
     shadow = predictor(row, contract, universe=tour)
     identity = match_identity_v2.resolve_observation(
@@ -393,7 +408,7 @@ def build_match_observation(
         model_version=model_version,
     )
     moneyline_evidence = build_frozen_moneyline_evidence(
-        historical_odds_history,
+        _competitive_history(historical_odds_history),
         observation_id=str(observation["observation_id"]),
         configuration_fingerprint=str(shadow["configuration_fingerprint"]),
         player_a=model_a,
@@ -415,7 +430,7 @@ def build_match_observation(
         callable(comparison_observation_builder),
     )):
         comparison_features = comparison_feature_builder(
-            context_history,
+            _competitive_history(context_history),
             universe=tour,
             cutoff=start.date(),
             player_a=model_a,
@@ -498,6 +513,7 @@ def _run_shadow_only(
         match for match in eligible
         if str(match.get("_tour") or "").casefold() in {"atp", "wta"}
         and str(match.get("tier") or "").strip() != "Challenger 125"
+        and not is_non_competitive_tournament(match.get("tournament_name"))
     ]
     if max_matches > 0:
         eligible = eligible[:max_matches]
