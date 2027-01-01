@@ -208,9 +208,28 @@ def _player_image_url(tour: Any, player_id: Any, name: Any) -> str | None:
     return f"data:{mime};base64,{encoded}"
 
 
+MARKET_REVIEW_GAP_PP = 10.0
+
+
+def _primary_comparison_available(families: list[dict[str, Any]]) -> bool:
+    primary = {row["key"]: row for row in families}
+    for key in ("recent_form", "structural_strength"):
+        if primary.get(key, {}).get("data_state") != "OBSERVED":
+            return False
+    credit = primary["recent_form"]["context_audit"].get("tier_win_credit") or {}
+    return all(
+        any(
+            (_number(game.get("category_points")) or 0) >= 250
+            and str(game.get("competition_level") or "").lower() != "d"
+            for game in credit.get(f"{side}_ledger") or []
+        )
+        for side in ("a", "b")
+    )
+
+
 def _market_plausibility(
     *, model_probability_a: float, market_probability_a: float | None,
-    interval_a: list[float],
+    interval_a: list[float], primary_comparable: bool = False,
 ) -> dict[str, Any]:
     """Audit market disagreement after prediction without changing pricing."""
     if market_probability_a is None:
@@ -232,9 +251,16 @@ def _market_plausibility(
         1.0 - model_probability_a if market_side == "b"
         else model_probability_a
     )
+    # Positive conservative EV at a bookmaker with margin already implies
+    # the no-vig market lies outside the interval. Use a separate safety gate.
+    gap_pp = 100.0 * abs(market_probability - model_probability)
     return {
         "status": "OUTSIDE_MODEL_INTERVAL",
-        "requires_manual_review": True,
+        "requires_manual_review": (
+            not primary_comparable or round(gap_pp, 9) >= MARKET_REVIEW_GAP_PP
+        ),
+        "primary_comparable": primary_comparable,
+        "review_gap_pp": MARKET_REVIEW_GAP_PP,
         "market_side": market_side,
         "market_probability_pct": round(100.0 * market_probability, 2),
         "model_probability_pct": round(100.0 * model_probability, 2),
@@ -245,7 +271,7 @@ def _market_plausibility(
         # Compatibilidade com consumidores anteriores: este valor mede apenas
         # o excesso para lá do intervalo, não a divergência total.
         "distance_pp": round(100.0 * distance, 2),
-        "rule": "MARKET_PROBABILITY_OUTSIDE_MODEL_90_INTERVAL",
+        "rule": "OUTSIDE_INTERVAL_AND_LARGE_GAP_OR_WEAK_PRIMARY_EVIDENCE",
     }
 
 
@@ -542,6 +568,7 @@ def build_report_view_model(
         model_probability_a=probability_a,
         market_probability_a=_number(market_probabilities.get("a")),
         interval_a=interval_a,
+        primary_comparable=_primary_comparison_available(family_rows),
     )
     if isinstance(outcome, Mapping) and (
         outcome.get("observation_id") == observation.get("observation_id")
@@ -1657,6 +1684,11 @@ def render_report_html(view: Mapping[str, Any]) -> str:
     plausibility = market.get("plausibility") or {}
     plausibility_html = ""
     if plausibility.get("requires_manual_review"):
+        reason = (
+            "A comparação das duas famílias principais está incompleta."
+            if not plausibility.get("primary_comparable")
+            else f"A diferença atingiu o limite de revisão de {MARKET_REVIEW_GAP_PP:g} p.p."
+        )
         market_side = plausibility.get("market_side")
         market_name = players.get(str(market_side), {}).get("name")
         plausibility_html = f"""
@@ -1665,7 +1697,7 @@ def render_report_html(view: Mapping[str, Any]) -> str:
           a {_e(market_name)}, contra {_e(plausibility.get('model_probability_pct'))}%
           no modelo: diferença total de {_e(plausibility.get('total_difference_pp'))}
           p.p. A cotação está {_e(plausibility.get('interval_excess_pp'))} p.p.
-          para lá do intervalo estatístico de 90%. Esta divergência não altera
+          para lá do intervalo estatístico de 90%. {_e(reason)} Esta divergência não altera
           a fair odd, mas exige rever identidade, dados em falta e calibração
           antes de qualquer decisão.</span></div>"""
     coverage = view.get("family_coverage") or {}
