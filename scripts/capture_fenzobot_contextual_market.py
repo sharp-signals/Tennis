@@ -25,8 +25,14 @@ SUMMARY_PATH = Path(
 )
 
 
-def capture_release(*, max_observations: int = 50) -> dict:
+def capture_release(*, max_observations: int = 0) -> dict:
+    # Resolve the same run and imminent carry-forward as the report builder.
+    from scripts.build_fenzobot_contextual_report_preview import release_ids
+
+    from scripts.run_fenzobot_contextual_2026_11 import SUMMARY_PATH as run_path
+
     return capture(
+        observation_ids=release_ids(json.loads(run_path.read_text(encoding="utf-8"))),
         max_observations=max_observations,
         observations_path=DEFAULT_PATH,
         market_path=MARKET_PATH,
@@ -39,7 +45,7 @@ def capture_release(*, max_observations: int = 50) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--max-observations", type=int, default=50)
+    parser.add_argument("--max-observations", type=int, default=0)
     args = parser.parse_args()
     print(json.dumps(
         capture_release(max_observations=max(0, args.max_observations)),

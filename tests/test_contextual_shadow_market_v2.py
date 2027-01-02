@@ -207,6 +207,47 @@ class ContextualShadowMarketTests(unittest.TestCase):
             self.assertFalse(report["isolation"]["paper_created"])
             self.assertTrue(summary_path.exists())
 
+    def test_current_batch_precedes_limit_and_can_exceed_fifty(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            observations_path = root / "observations.jsonl"
+            market_path = root / "market.jsonl"
+            summary_path = root / "summary.json"
+            observations_path.write_text(
+                "".join(json.dumps(observation(str(i))) + "\n" for i in range(120)), encoding="utf-8",
+            )
+            with (
+                patch.object(
+                    runner.fetch_data, "fetch_resilient_discovery_fixtures",
+                    return_value=[fixture()],
+                ),
+                patch.object(runner.fetch_data, "prepare_the_odds_market_index"),
+                patch.object(runner.fetch_data, "prepare_rapidapi_odds_index"),
+                patch.object(
+                    runner.fetch_data,
+                    "fetch_the_odds_moneyline_with_provenance",
+                    return_value=({"Beta": 2.5, "Alpha": 1.6}, provenance()),
+                ),
+                patch.object(runner.fetch_data, "flush_tournament_cache"),
+                patch.object(runner.fetch_data, "flush_fixtures_cache"),
+                patch.object(runner.fetch_data, "persist_rapidapi_usage"),
+                patch.object(
+                    runner.fetch_data, "get_rapidapi_call_count", return_value=0,
+                ),
+            ):
+                report = runner.capture(
+                    observation_ids={str(i) for i in range(60, 120)},
+                    max_observations=0, observations_path=observations_path,
+                    market_path=market_path,
+                    summary_path=summary_path,
+                )
+            self.assertEqual(report["pending_examined"], 60)
+            self.assertEqual(report["excluded_by_limit"], 0)
+            self.assertEqual(set(report["quoted_observation_ids"]), {str(i) for i in range(60, 120)})
+            self.assertFalse(report["isolation"]["market_used_for_prediction"])
+            self.assertFalse(report["isolation"]["paper_created"])
+            self.assertTrue(summary_path.exists())
+
     def test_capture_falls_back_to_rapidapi_when_odds_api_has_no_finals_key(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

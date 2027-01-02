@@ -63,6 +63,7 @@ def capture(
     observations_path: Path = OBSERVATIONS_PATH,
     market_path: Path = MARKET_PATH,
     summary_path: Path = SUMMARY_PATH,
+    observation_ids: set[str] | None = None,
     market_builder=None,
     model_version: str | None = None,
     usage_status: str = "contextual_shadow_market_v2",
@@ -77,6 +78,8 @@ def capture(
     now = datetime.now(timezone.utc)
     pending = []
     for row in observations:
+        if observation_ids is not None and row.get("observation_id") not in observation_ids:
+            continue
         shadow = row.get("contextual_shadow") or {}
         analyzed = _parse_time(row.get("analyzed_at_utc"))
         commence = _parse_time(row.get("commence_time_utc"))
@@ -88,6 +91,7 @@ def capture(
         ):
             pending.append(row)
     pending.sort(key=lambda row: str(row.get("commence_time_utc") or ""))
+    eligible_count = len(pending)
     if max_observations > 0:
         pending = pending[:max_observations]
 
@@ -97,10 +101,12 @@ def capture(
     fixtures = fetch_data.fetch_resilient_discovery_fixtures()
     linked: list[tuple[dict[str, Any], dict[str, Any]]] = []
     unlinked = 0
+    missing = {}
     for observation in pending:
         fixture = match_fixture(observation, fixtures)
         if fixture is None:
             unlinked += 1
+            missing[observation["observation_id"]] = "FIXTURE_UNLINKED"
         else:
             linked.append((observation, fixture))
 
@@ -138,6 +144,7 @@ def capture(
         )
         if market is None:
             unavailable += 1
+            missing[observation["observation_id"]] = "NO_VALID_QUOTE"
             continue
         source = str(market.get("source") or "UNKNOWN")
         source_counts[source] = source_counts.get(source, 0) + 1
@@ -149,6 +156,10 @@ def capture(
         "captured_at_utc": now.isoformat(timespec="seconds"),
         "observations": len(observations),
         "observations_with_prior_quote": len(quoted_ids),
+        "eligible_before_limit": eligible_count,
+        "excluded_by_limit": eligible_count - len(pending),
+        "missing_by_observation_id": missing,
+        "quoted_observation_ids": [row["observation_id"] for row in additions],
         "pending_examined": len(pending),
         "fixtures_discovered": len(fixtures),
         "fixtures_linked": len(linked),

@@ -63,6 +63,7 @@ jobs:
       - name: Collect globally identified contextual observations
         env:
           FENZOBOT_CONTEXTUAL_2026_11_MODE: observe
+          FENZOBOT_AUDIT_DATE_FIXTURES: "1"
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
           RAPIDAPI_MAX_CALLS_PER_RUN: "500"
           RAPIDAPI_MAX_CALLS_PER_DAY: "4500"
@@ -86,7 +87,7 @@ jobs:
           ALLOW_PAID_LLM: "0"
         run: >-
           python scripts/capture_fenzobot_contextual_market.py
-          --max-observations 50
+          --max-observations 0
 
       - name: Refresh global evaluation with new pending observations
         run: >-
@@ -97,7 +98,7 @@ jobs:
         run: >-
           python scripts/build_fenzobot_contextual_report_preview.py
           --output-dir "$RUNNER_TEMP/fenzobot-contextual-2026-11-report-preview"
-          --max-observations 50
+          --max-observations 0
 
       - name: Upload private global report previews
         uses: actions/upload-artifact@v7
@@ -112,7 +113,7 @@ jobs:
           FENZOBOT_REPORT_NOTIFICATION_MANIFEST: ${{ runner.temp }}/fenzobot-contextual-notifications.json
         run: >-
           python scripts/build_fenzobot_contextual_publication.py
-          --max-observations 50
+          --max-observations 0
 
       - name: Update canonical history and workbook
         run: python scripts/build_system_history_workbook.py

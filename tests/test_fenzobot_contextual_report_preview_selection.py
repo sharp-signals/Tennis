@@ -71,3 +71,16 @@ def test_finals_fixture_is_never_revived_when_current_run_did_not_rebuild_it(
     )
 
     assert selected == set()
+
+
+def test_imminent_carry_forward_never_revives_a_previous_model(tmp_path, monkeypatch):
+    ledger = tmp_path / "observations.jsonl"
+    rows = []
+    for version in ("previous", "current"):
+        row = _row(version, version, "2027-01-02T10:00:00+00:00", "2027-01-02T14:00:00+00:00")
+        row["contextual_shadow"]["configuration_fingerprint"] = version
+        rows.append(row)
+    ledger.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    monkeypatch.setattr(preview, "DEFAULT_PATH", ledger)
+    summary = {"configuration_fingerprint": "current", "observation_ids_built": []}
+    assert preview.release_ids(summary, now=datetime(2027, 1, 2, 13, tzinfo=timezone.utc)) == {"current"}

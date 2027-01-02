@@ -15,7 +15,7 @@ from src.contextual_family_replay import (
 
 GLOBAL_RELEASE_ID = "FENZOBOT_CONTEXTUAL_2026_11"
 RELEASE_SLUG = "fenzobot-contextual-2026-11"
-RUNTIME_GENERATION = 25
+RUNTIME_GENERATION = 26
 COMBINATION_VERSION = "contextual-family-combination-v18-unanimous-consensus"
 CALIBRATION_VERSION = "contextual-probability-uncertainty-v18"
 ACCEPTED_HISTORICAL_RELEASES = [
@@ -149,6 +149,12 @@ ACCEPTED_HISTORICAL_RELEASES = [
         "runtime_generation": 24,
         "configuration_fingerprint": (
             "7f1a4e0968ecba1df6cf0361877c6908cf900d61312adfb13c6b1418665d6ec9"
+        ),
+    },
+    {
+        "runtime_generation": 25,
+        "configuration_fingerprint": (
+            "ebee3194975edb05ed00293546b8d7d6134c6b6acee0e853f1c6f981bf3bf756"
         ),
     },
 ]

@@ -467,6 +467,25 @@ def build_match_observation(
     }
 
 
+def _run_trials(observations, new_ids, trial_inputs, contract, trial_builder):
+    trials = {}
+    for obs in observations:
+        oid = obs["observation_id"]
+        if oid not in new_ids or oid not in trial_inputs:
+            continue
+        try:
+            trials[oid] = trial_builder(
+                trial_inputs[oid], contract, obs["tour"], obs["contextual_shadow"]["probability_model_a"],
+            )
+        except Exception as exc:
+            # Never discard a valid production observation for a trial.
+            trials[oid] = {"error": type(exc).__name__}
+    return {
+        "market_used": False, "production_effect": False, "probabilities_a": trials,
+        "errors": sum("error" in result for result in trials.values()),
+    }
+
+
 def _run_shadow_only(
     *, max_matches: int = 0, workers: int = 4,
     activation_loader=activation_state,
@@ -661,6 +680,12 @@ def _run_shadow_only(
         "fixtures_discovered_by_tour": count_by_tour(raw),
         "eligible_main_tour": len(eligible),
         "eligible_main_tour_by_tour": count_by_tour(eligible),
+        "material_dependencies": {
+            item["observation_id"]: sensitivity.get("dominant_family_if_unstable")
+            for item in observations
+            if (sensitivity := (item.get("contextual_shadow") or {}).get("family_sensitivity") or {})
+            .get("dependency_grade") == "MATERIAL_DEPENDENCE"
+        },
         "observations_built": len(observations),
         "observation_ids_built": [
             str(row.get("observation_id")) for row in observations
@@ -698,22 +723,12 @@ def _run_shadow_only(
         },
     }
     if trial_builder:
-        trials = {}
-        for obs in observations:
-            oid = obs["observation_id"]
-            if oid not in new_ids or oid not in trial_inputs:
-                continue
-            try:
-                trials[oid] = trial_builder(
-                    trial_inputs[oid], contract, obs["tour"], obs[payload_key]["probability_model_a"],
-                )
-            except Exception as exc:
-                # Never discard a valid production observation for a trial.
-                trials[oid] = {"error": type(exc).__name__}
-        summary["context_trials_v1"] = {
-            "market_used": False, "production_effect": False, "probabilities_a": trials,
-            "errors": sum("error" in result for result in trials.values()),
-        }
+        summary["context_trials_v1"] = _run_trials(
+            observations, new_ids, trial_inputs, contract, trial_builder,
+        )
+        failures = summary["context_trials_v1"]["errors"]
+        if failures:
+            print(f"::warning::Falharam {failures} simulações contextuais. Previsões preservadas.")
     _write_json_atomic(summary_path, summary)
     fetch_data.flush_tournament_cache()
     fetch_data.flush_fixtures_cache()

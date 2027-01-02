@@ -289,7 +289,7 @@ def test_laver_cup_is_factual_but_has_zero_predictive_impact():
     policy = target["candidate_equation_audit"][
         "non_competitive_event_policy"
     ]
-    assert policy["version"] == "zero-predictive-impact-v1"
+    assert policy["version"] == "zero-predictive-impact-v2"
     assert policy["predictive_impact"] == 0
     assert [row["tournament"] for row in policy["excluded_events"]] == [
         "Laver Cup",

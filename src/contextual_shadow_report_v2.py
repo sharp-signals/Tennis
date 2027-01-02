@@ -1429,10 +1429,20 @@ def _market_review_html(view: Mapping[str, Any]) -> str:
             'handicaps.</div>'
         )
     elif status == "PLAUSIBILITY_REVIEW":
+        check = (view.get("market") or {}).get("plausibility") or {}
+        reasons = []
+        if check.get("large_gap"):
+            reasons.append(
+                f'diferença de {check["total_difference_pp"]:.1f} p.p. '
+                f'(limite de revisão de {MARKET_REVIEW_GAP_PP:g} p.p.)'
+            )
+        if check.get("primary_comparable") is False:
+            reasons.append("dados principais insuficientes para comparar os jogadores")
+        reason = " e ".join(reasons) or "comparação por confirmar"
         body = (
             '<div class="review-empty"><b>Edge retido para revisão de '
-            'plausibilidade.</b> A cotação está fora do intervalo estatístico '
-            'de 90% do modelo. A fair odd não é alterada pelo mercado, mas o '
+            'plausibilidade.</b> O mercado está fora do intervalo de 90% '
+            f'com {_e(reason)}. A fair odd não é alterada pelo mercado, mas o '
             'sinal não fica verde e não são sugeridos Moneyline nem handicaps '
             'até serem revistos identidade, cobertura e calibração.</div>'
         )

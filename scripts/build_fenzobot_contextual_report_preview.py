@@ -50,7 +50,7 @@ def _parse_utc(value: object) -> datetime | None:
 
 
 def _active_release_observation_ids(
-    built_ids: set[str], *, now: datetime | None = None,
+    built_ids: set[str], *, now: datetime | None = None, fingerprint: str | None = None,
 ) -> set[str]:
     """Keep the current run plus the newest still-prestart imminent fixtures.
 
@@ -76,6 +76,8 @@ def _active_release_observation_ids(
         if not observation_id or not canonical or canonical in built_canonical:
             continue
         shadow = row.get("contextual_shadow") or {}
+        if fingerprint and shadow.get("configuration_fingerprint") != fingerprint:
+            continue
         if shadow.get("status") != "READY_FOR_PROSPECTIVE_SHADOW":
             continue
         if str(row.get("tier") or "").casefold() == "championships":
@@ -96,6 +98,16 @@ def _active_release_observation_ids(
     return built_ids | {value[1] for value in newest_by_match.values()}
 
 
+def release_ids(summary: dict, *, now: datetime | None = None) -> set[str]:
+    built = summary.get("observation_ids_built")
+    if not isinstance(built, list) or not summary.get("configuration_fingerprint"):
+        raise ValueError("Invalid contextual run summary")
+    return _active_release_observation_ids(
+        {str(value) for value in built if value}, now=now,
+        fingerprint=summary["configuration_fingerprint"],
+    )
+
+
 def build_release_previews(
     *, output_dir: Path, max_observations: int = 50,
     now: datetime | None = None,
@@ -105,14 +117,8 @@ def build_release_previews(
         expected_model_version=GLOBAL_RELEASE_ID,
         expected_contract_version="fenzobot-contextual-2026-11-report.13",
     )
-    observation_ids = None
-    if SUMMARY_PATH.is_file():
-        summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
-        built = summary.get("observation_ids_built")
-        if isinstance(built, list):
-            observation_ids = _active_release_observation_ids(
-                {str(value) for value in built if value}, now=now,
-            )
+    run = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
+    observation_ids = release_ids(run, now=now)
     return build_previews(
         output_dir=output_dir,
         observations_path=DEFAULT_PATH,
@@ -125,6 +131,7 @@ def build_release_previews(
         expected_model_version=GLOBAL_RELEASE_ID,
         report_contract=contract,
         observation_ids=observation_ids,
+        market_since=run["analyzed_at_utc"],
     )
 
 
