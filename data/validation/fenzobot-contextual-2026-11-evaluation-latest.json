@@ -1,8 +1,8 @@
 {
   "by_quality_group": {
     "PRIMARY_READY_COMPLETE": {
-      "accuracy_pct": 78.378,
-      "brier": 0.169972,
+      "accuracy_pct": 77.5,
+      "brier": 0.173427,
       "calibration_bins": [
         {
           "absolute_gap": 0.266072,
@@ -17,40 +17,40 @@
           "sample_size": 2
         },
         {
-          "absolute_gap": 0.226725,
+          "absolute_gap": 0.238795,
           "interval_consistent": false,
-          "mean_probability": 0.380571,
+          "mean_probability": 0.381653,
           "mean_probability_interval_90": [
-            0.340721,
-            0.422638
+            0.341955,
+            0.423409
           ],
-          "observed_rate": 0.153846,
+          "observed_rate": 0.142857,
           "range": "0.3-0.4",
-          "sample_size": 13
+          "sample_size": 14
         },
         {
-          "absolute_gap": 0.186518,
+          "absolute_gap": 0.142853,
           "interval_consistent": false,
-          "mean_probability": 0.460541,
+          "mean_probability": 0.457147,
           "mean_probability_interval_90": [
-            0.420014,
-            0.500299
+            0.416542,
+            0.497098
           ],
-          "observed_rate": 0.647059,
+          "observed_rate": 0.6,
           "range": "0.4-0.5",
-          "sample_size": 17
+          "sample_size": 20
         },
         {
-          "absolute_gap": 0.373821,
+          "absolute_gap": 0.313323,
           "interval_consistent": false,
-          "mean_probability": 0.542846,
+          "mean_probability": 0.54382,
           "mean_probability_interval_90": [
-            0.498801,
-            0.582913
+            0.500678,
+            0.583552
           ],
-          "observed_rate": 0.916667,
+          "observed_rate": 0.857143,
           "range": "0.5-0.6",
-          "sample_size": 12
+          "sample_size": 14
         },
         {
           "absolute_gap": 0.230138,
@@ -89,31 +89,31 @@
           "sample_size": 4
         }
       ],
-      "ece_10": 0.242185,
-      "log_loss": 0.522124,
-      "mean_probability_a": 0.55456,
+      "ece_10": 0.223804,
+      "log_loss": 0.52979,
+      "mean_probability_a": 0.548078,
       "neutral_baseline": {
         "brier": 0.25,
-        "brier_improvement": 0.080028,
+        "brier_improvement": 0.076573,
         "brier_improvement_ci95": [
-          0.058888,
-          0.101168
+          0.056498,
+          0.096647
         ],
         "log_loss": 0.693147,
-        "log_loss_improvement": 0.171024,
+        "log_loss_improvement": 0.163357,
         "log_loss_improvement_ci95": [
-          0.125367,
-          0.21668
+          0.120074,
+          0.20664
         ]
       },
-      "observed_win_rate_a": 0.702703,
+      "observed_win_rate_a": 0.675,
       "probability_interval_diagnostic": {
         "bins_with_minimum_10": 4,
         "consistent_bins": 0,
-        "mean_width": 0.077062,
+        "mean_width": 0.07719,
         "note": "A binary result is not tested as if it were a continuous value inside the interval; interval calibration is checked only through empirical rates in bins with n>=10."
       },
-      "sample_size": 74,
+      "sample_size": 80,
       "status": "DESCRIPTIVE_ONLY_NO_APPROVED_PROMOTION_GATE"
     },
     "PRIMARY_READY_SECONDARY_GAPS": {
@@ -315,8 +315,8 @@
       "status": "DESCRIPTIVE_ONLY_NO_APPROVED_PROMOTION_GATE"
     },
     "hard_outdoor": {
-      "accuracy_pct": 59.091,
-      "brier": 0.229077,
+      "accuracy_pct": 60.714,
+      "brier": 0.226285,
       "calibration_bins": [
         {
           "absolute_gap": 0.267306,
@@ -331,40 +331,40 @@
           "sample_size": 1
         },
         {
-          "absolute_gap": 0.367528,
+          "absolute_gap": 0.373164,
           "interval_consistent": null,
-          "mean_probability": 0.367528,
+          "mean_probability": 0.373164,
           "mean_probability_interval_90": [
-            0.323464,
-            0.411592
+            0.330371,
+            0.415958
           ],
           "observed_rate": 0.0,
           "range": "0.3-0.4",
-          "sample_size": 4
+          "sample_size": 5
         },
         {
-          "absolute_gap": 0.152004,
+          "absolute_gap": 0.092793,
           "interval_consistent": false,
-          "mean_probability": 0.447996,
+          "mean_probability": 0.445669,
           "mean_probability_interval_90": [
-            0.403339,
-            0.492652
+            0.401845,
+            0.489492
           ],
-          "observed_rate": 0.6,
+          "observed_rate": 0.538462,
           "range": "0.4-0.5",
-          "sample_size": 10
+          "sample_size": 13
         },
         {
-          "absolute_gap": 0.226651,
+          "absolute_gap": 0.134547,
           "interval_consistent": null,
-          "mean_probability": 0.523349,
+          "mean_probability": 0.53212,
           "mean_probability_interval_90": [
-            0.470531,
-            0.576168
+            0.484334,
+            0.579906
           ],
-          "observed_rate": 0.75,
+          "observed_rate": 0.666667,
           "range": "0.5-0.6",
-          "sample_size": 4
+          "sample_size": 6
         },
         {
           "absolute_gap": 0.609321,
@@ -391,31 +391,31 @@
           "sample_size": 1
         }
       ],
-      "ece_10": 0.257571,
-      "log_loss": 0.648684,
-      "mean_probability_a": 0.465708,
+      "ece_10": 0.201757,
+      "log_loss": 0.643468,
+      "mean_probability_a": 0.466226,
       "neutral_baseline": {
         "brier": 0.25,
-        "brier_improvement": 0.020923,
+        "brier_improvement": 0.023715,
         "brier_improvement_ci95": [
-          -0.01723,
-          0.059075
+          -0.008054,
+          0.055483
         ],
         "log_loss": 0.693147,
-        "log_loss_improvement": 0.044463,
+        "log_loss_improvement": 0.049679,
         "log_loss_improvement_ci95": [
-          -0.034285,
-          0.123211
+          -0.015713,
+          0.115071
         ]
       },
-      "observed_win_rate_a": 0.454545,
+      "observed_win_rate_a": 0.428571,
       "probability_interval_diagnostic": {
         "bins_with_minimum_10": 1,
         "consistent_bins": 0,
-        "mean_width": 0.092044,
+        "mean_width": 0.089198,
         "note": "A binary result is not tested as if it were a continuous value inside the interval; interval calibration is checked only through empirical rates in bins with n>=10."
       },
-      "sample_size": 22,
+      "sample_size": 28,
       "status": "DESCRIPTIVE_ONLY_NO_APPROVED_PROMOTION_GATE"
     },
     "unknown": {
@@ -477,8 +477,8 @@
   },
   "by_tour": {
     "atp": {
-      "accuracy_pct": 79.167,
-      "brier": 0.165517,
+      "accuracy_pct": 79.221,
+      "brier": 0.167352,
       "calibration_bins": [
         {
           "absolute_gap": 0.280564,
@@ -493,40 +493,40 @@
           "sample_size": 2
         },
         {
-          "absolute_gap": 0.182815,
+          "absolute_gap": 0.195339,
           "interval_consistent": false,
-          "mean_probability": 0.370315,
+          "mean_probability": 0.371809,
           "mean_probability_interval_90": [
-            0.334686,
-            0.428017
+            0.336057,
+            0.428335
           ],
-          "observed_rate": 0.1875,
+          "observed_rate": 0.176471,
           "range": "0.3-0.4",
-          "sample_size": 16
+          "sample_size": 17
         },
         {
-          "absolute_gap": 0.228478,
+          "absolute_gap": 0.153871,
           "interval_consistent": false,
-          "mean_probability": 0.459022,
+          "mean_probability": 0.457241,
           "mean_probability_interval_90": [
-            0.420165,
-            0.502481
+            0.418511,
+            0.500061
           ],
-          "observed_rate": 0.6875,
+          "observed_rate": 0.611111,
           "range": "0.4-0.5",
-          "sample_size": 16
+          "sample_size": 18
         },
         {
-          "absolute_gap": 0.357655,
+          "absolute_gap": 0.294991,
           "interval_consistent": false,
-          "mean_probability": 0.551436,
+          "mean_probability": 0.551163,
           "mean_probability_interval_90": [
-            0.511986,
-            0.595645
+            0.511979,
+            0.594374
           ],
-          "observed_rate": 0.909091,
+          "observed_rate": 0.846154,
           "range": "0.5-0.6",
-          "sample_size": 11
+          "sample_size": 13
         },
         {
           "absolute_gap": 0.342066,
@@ -565,36 +565,36 @@
           "sample_size": 4
         }
       ],
-      "ece_10": 0.26106,
-      "log_loss": 0.512915,
-      "mean_probability_a": 0.544112,
+      "ece_10": 0.236451,
+      "log_loss": 0.51723,
+      "mean_probability_a": 0.539702,
       "neutral_baseline": {
         "brier": 0.25,
-        "brier_improvement": 0.084483,
+        "brier_improvement": 0.082648,
         "brier_improvement_ci95": [
-          0.06321,
-          0.105756
+          0.062575,
+          0.102721
         ],
         "log_loss": 0.693147,
-        "log_loss_improvement": 0.180232,
+        "log_loss_improvement": 0.175917,
         "log_loss_improvement_ci95": [
-          0.134272,
-          0.226192
+          0.132558,
+          0.219275
         ]
       },
-      "observed_win_rate_a": 0.708333,
+      "observed_win_rate_a": 0.675325,
       "probability_interval_diagnostic": {
         "bins_with_minimum_10": 4,
         "consistent_bins": 0,
-        "mean_width": 0.080566,
+        "mean_width": 0.080232,
         "note": "A binary result is not tested as if it were a continuous value inside the interval; interval calibration is checked only through empirical rates in bins with n>=10."
       },
-      "sample_size": 72,
+      "sample_size": 77,
       "status": "DESCRIPTIVE_ONLY_NO_APPROVED_PROMOTION_GATE"
     },
     "wta": {
-      "accuracy_pct": 61.111,
-      "brier": 0.224715,
+      "accuracy_pct": 57.895,
+      "brier": 0.230122,
       "calibration_bins": [
         {
           "absolute_gap": 0.267306,
@@ -621,16 +621,16 @@
           "sample_size": 3
         },
         {
-          "absolute_gap": 0.213817,
+          "absolute_gap": 0.26502,
           "interval_consistent": null,
-          "mean_probability": 0.45285,
+          "mean_probability": 0.449265,
           "mean_probability_interval_90": [
-            0.400274,
-            0.505425
+            0.397385,
+            0.501146
           ],
-          "observed_rate": 0.666667,
+          "observed_rate": 0.714286,
           "range": "0.4-0.5",
-          "sample_size": 6
+          "sample_size": 7
         },
         {
           "absolute_gap": 0.268347,
@@ -669,60 +669,60 @@
           "sample_size": 1
         }
       ],
-      "ece_10": 0.304385,
-      "log_loss": 0.639566,
-      "mean_probability_a": 0.48122,
+      "ece_10": 0.318482,
+      "log_loss": 0.6506,
+      "mean_probability_a": 0.478406,
       "neutral_baseline": {
         "brier": 0.25,
-        "brier_improvement": 0.025285,
+        "brier_improvement": 0.019878,
         "brier_improvement_ci95": [
-          -0.018247,
-          0.068818
+          -0.022642,
+          0.062398
         ],
         "log_loss": 0.693147,
-        "log_loss_improvement": 0.053581,
+        "log_loss_improvement": 0.042548,
         "log_loss_improvement_ci95": [
-          -0.036507,
-          0.143669
+          -0.045368,
+          0.130463
         ]
       },
-      "observed_win_rate_a": 0.5,
+      "observed_win_rate_a": 0.526316,
       "probability_interval_diagnostic": {
         "bins_with_minimum_10": 0,
         "consistent_bins": 0,
-        "mean_width": 0.10016,
+        "mean_width": 0.09991,
         "note": "A binary result is not tested as if it were a continuous value inside the interval; interval calibration is checked only through empirical rates in bins with n>=10."
       },
-      "sample_size": 18,
+      "sample_size": 19,
       "status": "DESCRIPTIVE_ONLY_NO_APPROVED_PROMOTION_GATE"
     }
   },
   "counts": {
-    "market_observations": 142,
-    "observations": 160,
-    "outcomes": 103,
-    "ready_observations": 146,
-    "ready_pending": 53,
-    "ready_resolved": 93,
-    "ready_settled": 90,
-    "ready_settled_with_market": 90,
+    "market_observations": 149,
+    "observations": 207,
+    "outcomes": 110,
+    "ready_observations": 190,
+    "ready_pending": 91,
+    "ready_resolved": 99,
+    "ready_settled": 96,
+    "ready_settled_with_market": 96,
     "settled_excluded_by_reason": {
       "CANCELLED": 2,
-      "PREDICTION_NOT_READY": 10,
+      "PREDICTION_NOT_READY": 11,
       "WALKOVER": 1
     },
-    "settled_excluded_from_primary_metrics": 13
+    "settled_excluded_from_primary_metrics": 14
   },
   "evaluation_state": "DESCRIPTIVE_ONLY_NO_APPROVED_PROMOTION_GATE",
-  "generated_at_utc": "2027-01-02T06:36:09+00:00",
+  "generated_at_utc": "2027-01-02T13:02:36+00:00",
   "market_audit": {
     "status": "HEALTHY",
     "violations": []
   },
   "market_benchmark": {
     "devig_market": {
-      "accuracy_pct": 76.667,
-      "brier": 0.169985,
+      "accuracy_pct": 77.083,
+      "brier": 0.16963,
       "calibration_bins": [
         {
           "absolute_gap": 0.087137,
@@ -737,40 +737,40 @@
           "sample_size": 1
         },
         {
-          "absolute_gap": 0.124807,
+          "absolute_gap": 0.097643,
           "interval_consistent": false,
-          "mean_probability": 0.259809,
+          "mean_probability": 0.2595,
           "mean_probability_interval_90": [
-            0.259809,
-            0.259809
+            0.2595,
+            0.2595
           ],
-          "observed_rate": 0.384615,
+          "observed_rate": 0.357143,
           "range": "0.2-0.3",
-          "sample_size": 13
+          "sample_size": 14
         },
         {
-          "absolute_gap": 0.124873,
+          "absolute_gap": 0.106376,
           "interval_consistent": false,
-          "mean_probability": 0.355642,
+          "mean_probability": 0.356376,
           "mean_probability_interval_90": [
-            0.355642,
-            0.355642
+            0.356376,
+            0.356376
           ],
-          "observed_rate": 0.230769,
+          "observed_rate": 0.25,
           "range": "0.3-0.4",
-          "sample_size": 13
+          "sample_size": 16
         },
         {
-          "absolute_gap": 0.109847,
+          "absolute_gap": 0.078439,
           "interval_consistent": false,
-          "mean_probability": 0.452653,
+          "mean_probability": 0.450973,
           "mean_probability_interval_90": [
-            0.452653,
-            0.452653
+            0.450973,
+            0.450973
           ],
-          "observed_rate": 0.5625,
+          "observed_rate": 0.529412,
           "range": "0.4-0.5",
-          "sample_size": 16
+          "sample_size": 17
         },
         {
           "absolute_gap": 0.044137,
@@ -797,16 +797,16 @@
           "sample_size": 23
         },
         {
-          "absolute_gap": 0.244115,
+          "absolute_gap": 0.244508,
           "interval_consistent": false,
-          "mean_probability": 0.755885,
+          "mean_probability": 0.755492,
           "mean_probability_interval_90": [
-            0.755885,
-            0.755885
+            0.755492,
+            0.755492
           ],
           "observed_rate": 1.0,
           "range": "0.7-0.8",
-          "sample_size": 14
+          "sample_size": 15
         },
         {
           "absolute_gap": 0.1493,
@@ -821,31 +821,31 @@
           "sample_size": 5
         }
       ],
-      "ece_10": 0.170548,
-      "log_loss": 0.521886,
-      "mean_probability_a": 0.534129,
+      "ece_10": 0.156234,
+      "log_loss": 0.521238,
+      "mean_probability_a": 0.526874,
       "neutral_baseline": {
         "brier": 0.25,
-        "brier_improvement": 0.080015,
+        "brier_improvement": 0.08037,
         "brier_improvement_ci95": [
-          0.051052,
-          0.108978
+          0.052565,
+          0.108174
         ],
         "log_loss": 0.693147,
-        "log_loss_improvement": 0.171261,
+        "log_loss_improvement": 0.171909,
         "log_loss_improvement_ci95": [
-          0.107667,
-          0.234856
+          0.110974,
+          0.232843
         ]
       },
-      "observed_win_rate_a": 0.666667,
+      "observed_win_rate_a": 0.645833,
       "probability_interval_diagnostic": {
         "bins_with_minimum_10": 5,
         "consistent_bins": 0,
         "mean_width": 0.0,
         "note": "A binary result is not tested as if it were a continuous value inside the interval; interval calibration is checked only through empirical rates in bins with n>=10."
       },
-      "sample_size": 90,
+      "sample_size": 96,
       "status": "DESCRIPTIVE_ONLY_NO_APPROVED_PROMOTION_GATE"
     },
     "hypothetical_edge_bands": {
@@ -857,30 +857,30 @@
         "status": "DESCRIPTIVE_SHADOW_NOT_A_STRATEGY"
       },
       "10pp+": {
-        "hypothetical_flat_stake_roi_pct": -1.6167,
-        "mean_model_expected_return_pct": 55.5758,
-        "mean_probability_edge_pp": 15.2251,
-        "sample_size": 30,
+        "hypothetical_flat_stake_roi_pct": -10.5606,
+        "mean_model_expected_return_pct": 54.7265,
+        "mean_probability_edge_pp": 15.1929,
+        "sample_size": 33,
         "status": "DESCRIPTIVE_SHADOW_NOT_A_STRATEGY"
       },
       "2-5pp": {
-        "hypothetical_flat_stake_roi_pct": -2.0737,
-        "mean_model_expected_return_pct": 4.6092,
-        "mean_probability_edge_pp": 3.4089,
-        "sample_size": 19,
+        "hypothetical_flat_stake_roi_pct": -6.97,
+        "mean_model_expected_return_pct": 4.6615,
+        "mean_probability_edge_pp": 3.4199,
+        "sample_size": 20,
         "status": "DESCRIPTIVE_SHADOW_NOT_A_STRATEGY"
       },
       "5-10pp": {
-        "hypothetical_flat_stake_roi_pct": -18.8875,
-        "mean_model_expected_return_pct": 12.681,
-        "mean_probability_edge_pp": 7.2644,
-        "sample_size": 24,
+        "hypothetical_flat_stake_roi_pct": -14.7423,
+        "mean_model_expected_return_pct": 12.5008,
+        "mean_probability_edge_pp": 7.1938,
+        "sample_size": 26,
         "status": "DESCRIPTIVE_SHADOW_NOT_A_STRATEGY"
       }
     },
     "model": {
-      "accuracy_pct": 75.556,
-      "brier": 0.177357,
+      "accuracy_pct": 75.0,
+      "brier": 0.179775,
       "calibration_bins": [
         {
           "absolute_gap": 0.276145,
@@ -895,40 +895,40 @@
           "sample_size": 3
         },
         {
-          "absolute_gap": 0.211028,
+          "absolute_gap": 0.220263,
           "interval_consistent": false,
-          "mean_probability": 0.368923,
+          "mean_probability": 0.370263,
           "mean_probability_interval_90": [
-            0.331627,
-            0.424805
+            0.332946,
+            0.425236
           ],
-          "observed_rate": 0.157895,
+          "observed_rate": 0.15,
           "range": "0.3-0.4",
-          "sample_size": 19
+          "sample_size": 20
         },
         {
-          "absolute_gap": 0.224479,
+          "absolute_gap": 0.184992,
           "interval_consistent": false,
-          "mean_probability": 0.457339,
+          "mean_probability": 0.455008,
           "mean_probability_interval_90": [
-            0.41474,
-            0.503284
+            0.412595,
+            0.500365
           ],
-          "observed_rate": 0.681818,
+          "observed_rate": 0.64,
           "range": "0.4-0.5",
-          "sample_size": 22
+          "sample_size": 25
         },
         {
-          "absolute_gap": 0.329747,
+          "absolute_gap": 0.28759,
           "interval_consistent": false,
-          "mean_probability": 0.545253,
+          "mean_probability": 0.545743,
           "mean_probability_interval_90": [
-            0.501316,
-            0.592464
+            0.502496,
+            0.591899
           ],
-          "observed_rate": 0.875,
+          "observed_rate": 0.833333,
           "range": "0.5-0.6",
-          "sample_size": 16
+          "sample_size": 18
         },
         {
           "absolute_gap": 0.230138,
@@ -967,53 +967,53 @@
           "sample_size": 4
         }
       ],
-      "ece_10": 0.242644,
-      "log_loss": 0.538245,
-      "mean_probability_a": 0.531533,
+      "ece_10": 0.227298,
+      "log_loss": 0.543626,
+      "mean_probability_a": 0.527571,
       "neutral_baseline": {
         "brier": 0.25,
-        "brier_improvement": 0.072643,
+        "brier_improvement": 0.070225,
         "brier_improvement_ci95": [
-          0.053011,
-          0.092275
+          0.051473,
+          0.088977
         ],
         "log_loss": 0.693147,
-        "log_loss_improvement": 0.154902,
+        "log_loss_improvement": 0.149521,
         "log_loss_improvement_ci95": [
-          0.112843,
-          0.19696
+          0.109392,
+          0.18965
         ]
       },
-      "observed_win_rate_a": 0.666667,
+      "observed_win_rate_a": 0.645833,
       "probability_interval_diagnostic": {
         "bins_with_minimum_10": 4,
         "consistent_bins": 0,
-        "mean_width": 0.084484,
+        "mean_width": 0.084127,
         "note": "A binary result is not tested as if it were a continuous value inside the interval; interval calibration is checked only through empirical rates in bins with n>=10."
       },
-      "sample_size": 90,
+      "sample_size": 96,
       "status": "DESCRIPTIVE_ONLY_NO_APPROVED_PROMOTION_GATE"
     },
     "paired_difference": {
-      "brier_market_minus_model": -0.007372,
+      "brier_market_minus_model": -0.010145,
       "brier_market_minus_model_ci95": [
-        -0.025749,
-        0.011006
+        -0.027863,
+        0.007573
       ],
-      "log_loss_market_minus_model": -0.016359,
+      "log_loss_market_minus_model": -0.022388,
       "log_loss_market_minus_model_ci95": [
-        -0.057348,
-        0.024629
+        -0.061834,
+        0.017058
       ],
       "positive_means_model_better": true
     },
-    "sample_size": 90,
+    "sample_size": 96,
     "status": "DESCRIPTIVE_ONLY_NO_APPROVED_PROMOTION_GATE"
   },
   "model_version": "FENZOBOT_CONTEXTUAL_2026_11",
   "overall": {
-    "accuracy_pct": 75.556,
-    "brier": 0.177357,
+    "accuracy_pct": 75.0,
+    "brier": 0.179775,
     "calibration_bins": [
       {
         "absolute_gap": 0.276145,
@@ -1028,40 +1028,40 @@
         "sample_size": 3
       },
       {
-        "absolute_gap": 0.211028,
+        "absolute_gap": 0.220263,
         "interval_consistent": false,
-        "mean_probability": 0.368923,
+        "mean_probability": 0.370263,
         "mean_probability_interval_90": [
-          0.331627,
-          0.424805
+          0.332946,
+          0.425236
         ],
-        "observed_rate": 0.157895,
+        "observed_rate": 0.15,
         "range": "0.3-0.4",
-        "sample_size": 19
+        "sample_size": 20
       },
       {
-        "absolute_gap": 0.224479,
+        "absolute_gap": 0.184992,
         "interval_consistent": false,
-        "mean_probability": 0.457339,
+        "mean_probability": 0.455008,
         "mean_probability_interval_90": [
-          0.41474,
-          0.503284
+          0.412595,
+          0.500365
         ],
-        "observed_rate": 0.681818,
+        "observed_rate": 0.64,
         "range": "0.4-0.5",
-        "sample_size": 22
+        "sample_size": 25
       },
       {
-        "absolute_gap": 0.329747,
+        "absolute_gap": 0.28759,
         "interval_consistent": false,
-        "mean_probability": 0.545253,
+        "mean_probability": 0.545743,
         "mean_probability_interval_90": [
-          0.501316,
-          0.592464
+          0.502496,
+          0.591899
         ],
-        "observed_rate": 0.875,
+        "observed_rate": 0.833333,
         "range": "0.5-0.6",
-        "sample_size": 16
+        "sample_size": 18
       },
       {
         "absolute_gap": 0.230138,
@@ -1100,31 +1100,31 @@
         "sample_size": 4
       }
     ],
-    "ece_10": 0.242644,
-    "log_loss": 0.538245,
-    "mean_probability_a": 0.531533,
+    "ece_10": 0.227298,
+    "log_loss": 0.543626,
+    "mean_probability_a": 0.527571,
     "neutral_baseline": {
       "brier": 0.25,
-      "brier_improvement": 0.072643,
+      "brier_improvement": 0.070225,
       "brier_improvement_ci95": [
-        0.053011,
-        0.092275
+        0.051473,
+        0.088977
       ],
       "log_loss": 0.693147,
-      "log_loss_improvement": 0.154902,
+      "log_loss_improvement": 0.149521,
       "log_loss_improvement_ci95": [
-        0.112843,
-        0.19696
+        0.109392,
+        0.18965
       ]
     },
-    "observed_win_rate_a": 0.666667,
+    "observed_win_rate_a": 0.645833,
     "probability_interval_diagnostic": {
       "bins_with_minimum_10": 4,
       "consistent_bins": 0,
-      "mean_width": 0.084484,
+      "mean_width": 0.084127,
       "note": "A binary result is not tested as if it were a continuous value inside the interval; interval calibration is checked only through empirical rates in bins with n>=10."
     },
-    "sample_size": 90,
+    "sample_size": 96,
     "status": "DESCRIPTIVE_ONLY_NO_APPROVED_PROMOTION_GATE"
   },
   "promotion_authorized": false,
@@ -1148,7 +1148,7 @@
       "log_loss_better_than_neutral_with_95pct_confidence": true
     },
     "sample_checks": {
-      "atp": false,
+      "atp": true,
       "calibration_bins": false,
       "overall": false,
       "paired_market": false,
