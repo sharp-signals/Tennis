@@ -521,6 +521,15 @@ class DiscoverySourceResilienceTests(unittest.TestCase):
         self.assertEqual(reconciliation["conflicting_player_ids_by_match"], ["77"])
         self.assertEqual(reconciliation["status"], "DEGRADED")
 
+    def test_daily_check_flags_missing_singles_without_reviving_stale_matches(self):
+        first = self._fixture(100, 17471, "wta")
+        first.update(player1Id=10, player2Id=20)
+        swapped = dict(first, player1Id=20, player2Id=10)
+        missing = dict(first, id=101, player1Id=30, player2Id=40)
+        daily = [swapped, missing, missing, dict(missing, id=102, tournamentId=999)]
+        result = fetch_data._date_fixture_audit(daily, {17471: "wta"}, [first], {})
+        self.assertEqual([row["id"] for row in result["unconfirmed"]], ["101"])
+
     def test_upcoming_only_fixture_is_recovered_when_tournament_feed_lags(self):
         shared = self._fixture(77, 21364, "atp")
         shared["player1"]["id"] = 10

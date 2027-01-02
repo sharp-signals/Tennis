@@ -61,6 +61,7 @@ def build_previews(
     expected_model_version: str = MODEL_VERSION,
     report_contract: dict[str, Any] | None = None,
     observation_ids: set[str] | None = None,
+    market_since: str | None = None,
 ) -> dict[str, Any]:
     report_contract = report_contract or load_report_contract()
     observations = read_jsonl(observations_path)
@@ -79,6 +80,9 @@ def build_previews(
     for key, rows in market_history.items():
         rows.sort(key=lambda row: str(row.get("captured_at_utc") or ""))
         latest = dict(rows[-1])
+        # Only a current quote can trigger a signal. Keep older prices for movement.
+        if market_since and str(latest.get("captured_at_utc") or "") < market_since:
+            continue
         comparable = [
             row for row in rows[:-1]
             if str(row.get("bookmaker") or "").strip().casefold()
@@ -178,6 +182,7 @@ def build_previews(
             {
                 "observation_id": view.get("observation_id"),
                 "status": (view.get("market_review") or {}).get("status"),
+                "market_check": (view.get("market") or {}).get("plausibility"),
                 "candidate_side": (
                     view.get("market_review") or {}
                 ).get("candidate_side"),

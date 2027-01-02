@@ -1186,7 +1186,7 @@ def h2h_reliability_curve(margin: float | None, count: int) -> float | None:
     return float(margin) * count / (count + 2.0) * math.sqrt(count)
 
 
-NON_COMPETITIVE_EVENT_POLICY_VERSION = "zero-predictive-impact-v1"
+NON_COMPETITIVE_EVENT_POLICY_VERSION = "zero-predictive-impact-v2"
 NON_COMPETITIVE_EVENT_MARKERS = (
     "exhibition",
     "world tennis league",
@@ -1198,6 +1198,11 @@ NON_COMPETITIVE_EVENT_MARKERS = (
 def is_non_competitive_tournament(value: Any) -> bool:
     """Return whether an event is factual-only and has zero pricing impact."""
     normalized = str(value).strip().casefold()
+    if re.search(
+        r"\b(?:billie[\W_]*jean[\W_]*king|bjk|fed(?:eration)?)[\W_]*cup\b",
+        normalized,
+    ):
+        return True
     # Product exclusion independent of official ranking points or feed tier.
     if re.search(r"\b(?:united|davis)[\W_]*cup\b|\btaça\s+davis\b", normalized):
         return True

@@ -147,9 +147,6 @@ def build_publication(
         str(row.get("observation_id")) for row in read_jsonl(OUTCOMES_PATH)
         if row.get("observation_id")
     }
-    observations = _latest_unique_observations(read_jsonl(DEFAULT_PATH))
-    if max_observations > 0:
-        observations = observations[:max_observations]
 
     reports: list[dict[str, object]] = []
     notification_rows = {
@@ -158,6 +155,12 @@ def build_publication(
         if row.get("observation_id")
     }
     current_run_ids = set(notification_rows)
+    observations = _latest_unique_observations([
+        row for row in read_jsonl(DEFAULT_PATH)
+        if row.get("observation_id") in current_run_ids
+    ])
+    if max_observations > 0:
+        observations = observations[:max_observations]
     grouped_lines: dict[int, dict[str, object]] = {}
     email_groups: dict[int, dict[str, object]] = {}
     notification_lines = [

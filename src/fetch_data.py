@@ -10059,6 +10059,25 @@ def _fetch_core_date_fixture_window(
     return raw_matches, details
 
 
+def _date_fixture_audit(daily, tracked, selected, stats):
+    def identity(row):
+        return (row.get("_tour"), str(row.get("tournamentId")), _canonical_fixture_player_ids(row))
+
+    known = {identity(row) for row in selected}
+    missing = []
+    for row in _eligible_upcoming_fixtures(daily, tracked):
+        key = identity(row)
+        if key in known:
+            continue
+        known.add(key)
+        missing.append({
+            "tour": key[0], "tournament": key[1], "id": str(row["id"]),
+            "players": [(row.get(side) or {}).get("name") for side in ("player1", "player2")],
+            "start": _fixture_start_utc(row).isoformat(),
+        })
+    return {"source": stats, "unconfirmed": missing}
+
+
 def fetch_resilient_discovery_fixtures() -> list[dict]:
     """Descobre fixtures sem tornar o feed upcoming um ponto único de falha.
 
@@ -10135,6 +10154,18 @@ def fetch_resilient_discovery_fixtures() -> list[dict]:
                 "missing_from_upcoming": missing_ids,
                 "conflicting_player_ids_by_match": conflicting_ids,
             }
+        if tracked and os.getenv("FENZOBOT_AUDIT_DATE_FIXTURES") == "1":
+            # A daily feed can contain cancelled or superseded fixtures. Never
+            # publish a daily-only pairing without current upcoming confirmation.
+            diagnostics = _DISCOVERY_DIAGNOSTICS.setdefault("upcoming_fixture_reconciliation", {})
+            try:
+                daily, stats = _fetch_core_date_fixture_window()
+                audit = _date_fixture_audit(daily, tracked, all_matches, stats)
+                if audit["unconfirmed"]:
+                    print(f"::warning::{len(audit['unconfirmed'])} jogos do calendario diario por confirmar.")
+                diagnostics["date_check"] = audit
+            except (requests.RequestException, ValueError, TypeError, KeyError) as exc:
+                diagnostics["date_check"] = {"status": "UNAVAILABLE", "reason": type(exc).__name__}
         before_guard = {str(m.get("id")) for m in all_matches}
         all_matches, provisional_excluded = _exclude_unresolved_downstream_fixtures(
             all_matches,

@@ -27,6 +27,33 @@ class ContextTrialTests(unittest.TestCase):
         assert actual[0]["features"] == expected[0]["features"]
 
 
+    def test_bjk_results_remain_out_of_wta_pricing(self):
+        target = _match("20270103", "Alpha", "Beta")
+        expected = build_contextual_family_replay_rows(pd.DataFrame([target]), universe="wta")
+        for event in ("Billie Jean King Cup play-offs", "BJK Cup", "Fed Cup Finals"):
+            match = _match("20261121", "Alpha", "Beta")
+            match.update(tourney_name=event, tourney_level="D")
+            actual = build_contextual_family_replay_rows(pd.DataFrame([match, target]), universe="wta")
+            assert len(actual) == 1
+            assert actual[0]["features"] == expected[0]["features"]
+            assert is_non_competitive_h2h_tournament(event)
+
+    def test_trial_reads_real_stored_payload(self):
+        from scripts.run_contextual_shadow_v2 import _run_trials
+        from src.fenzobot_contextual_store import PAYLOAD_KEY, build_observation
+
+        contract = load_contract()
+        for tour in ("atp", "wta"):
+            row = _row()
+            base = predict_fenzobot_contextual(row, contract, universe=tour)
+            obs = build_observation({
+                "canonical_match_instance_id": "test", "tour": tour, PAYLOAD_KEY: base,
+            })
+            oid = obs["observation_id"]
+            result = _run_trials([obs], {oid}, {oid: row}, contract, pre_match_trial)
+            assert result["errors"] == 0, result
+            assert result["probabilities_a"][oid]["baseline"] == base["probability_model_a"]
+
     def test_gradual_keeps_consensus_and_respects_budget(self):
         raw = dict(recent_form=.3, structural_strength=.1, serve_return=-.5,
                    matchup_h2h=-.4, surface_conditions=-.6)
