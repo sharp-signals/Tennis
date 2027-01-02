@@ -10100,11 +10100,13 @@ def fetch_resilient_discovery_fixtures() -> list[dict]:
             reconciled = []
             identity_conflicts = 0
             stale_fixture_ids = 0
+            missing_ids, conflicting_ids = [], []
             for match in all_matches:
                 match_id = str(match.get("id") or "")
                 upcoming = upcoming_by_id.get(match_id)
                 if upcoming is None:
                     stale_fixture_ids += 1
+                    missing_ids.append(match_id)
                     continue
                 fixture_players = _canonical_fixture_player_ids(match)
                 upcoming_players = _canonical_fixture_player_ids(upcoming)
@@ -10114,6 +10116,7 @@ def fetch_resilient_discovery_fixtures() -> list[dict]:
                     and fixture_players != upcoming_players
                 ):
                     identity_conflicts += 1
+                    conflicting_ids.append(match_id)
                     continue
                 reconciled.append(match)
             upcoming_only = [
@@ -10129,10 +10132,16 @@ def fetch_resilient_discovery_fixtures() -> list[dict]:
                 "upcoming_only_added": len(upcoming_only),
                 "stale_fixture_ids_excluded": stale_fixture_ids,
                 "identity_conflicts_excluded": identity_conflicts,
+                "missing_from_upcoming": missing_ids,
+                "conflicting_player_ids_by_match": conflicting_ids,
             }
+        before_guard = {str(m.get("id")) for m in all_matches}
         all_matches, provisional_excluded = _exclude_unresolved_downstream_fixtures(
             all_matches,
         )
+        _DISCOVERY_DIAGNOSTICS.setdefault("upcoming_fixture_reconciliation", {})[
+            "provisional_match_ids"
+        ] = sorted(before_guard - {str(m.get("id")) for m in all_matches})
         _DISCOVERY_DIAGNOSTICS["provisional_fixture_guard"] = {
             "status": "HEALTHY",
             "excluded": provisional_excluded,

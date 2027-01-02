@@ -518,6 +518,7 @@ class DiscoverySourceResilienceTests(unittest.TestCase):
             "upcoming_fixture_reconciliation"
         ]
         self.assertEqual(reconciliation["identity_conflicts_excluded"], 1)
+        self.assertEqual(reconciliation["conflicting_player_ids_by_match"], ["77"])
         self.assertEqual(reconciliation["status"], "DEGRADED")
 
     def test_upcoming_only_fixture_is_recovered_when_tournament_feed_lags(self):

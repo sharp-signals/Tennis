@@ -463,6 +463,7 @@ def build_match_observation(
         "_moneyline_evidence": moneyline_evidence,
         "_h2h_evidence": h2h_evidence,
         "_comparison_observation": comparison_observation,
+        "_trial_input": row,
     }
 
 
@@ -492,6 +493,7 @@ def _run_shadow_only(
     comparison_observation_builder=None,
     comparison_appender=None,
     comparison_ledger_path: Path | None = None,
+    trial_builder=None,
 ) -> dict[str, Any]:
     activation = activation_loader()
     if activation["active"] is not True:
@@ -504,17 +506,26 @@ def _run_shadow_only(
     raw = fetch_data.fetch_resilient_discovery_fixtures()
     if not raw and fetch_data.discovery_unavailable():
         raise RuntimeError("DISCOVERY_UNAVAILABLE")
-    eligible = _filter_and_enrich_with_tournament_info(
-        _filter_prelive_matches(
-            _filter_matches_in_window(_deduplicate_matches(raw))
-        )
-    )
+    unique = _deduplicate_matches(raw)
+    window = _filter_matches_in_window(unique)
+    prelive = _filter_prelive_matches(window)
+    enriched = _filter_and_enrich_with_tournament_info(prelive)
     eligible = [
-        match for match in eligible
+        match for match in enriched
         if str(match.get("_tour") or "").casefold() in {"atp", "wta"}
         and str(match.get("tier") or "").strip() != "Challenger 125"
         and not is_non_competitive_tournament(match.get("tournament_name"))
     ]
+    exclusions = {}
+    for reason, before, after in (
+        ("outside_window", unique, window), ("already_started", window, prelive),
+        ("metadata_or_tier", prelive, enriched), ("competition_policy", enriched, eligible),
+    ):
+        kept = {(m.get("_tour"), m.get("id")) for m in after}
+        exclusions[reason] = [
+            str(m.get("_tour")) + ":" + str(m.get("id")) for m in before
+            if (m.get("_tour"), m.get("id")) not in kept
+        ]
     if max_matches > 0:
         eligible = eligible[:max_matches]
     official_rankings = {
@@ -559,6 +570,7 @@ def _run_shadow_only(
     moneyline_evidence = []
     h2h_evidence = []
     comparison_observations = []
+    trial_inputs = {}
     diagnostics = []
     with ThreadPoolExecutor(max_workers=max(1, min(workers, 8))) as executor:
         for observation, diagnostic in executor.map(process, eligible):
@@ -566,6 +578,9 @@ def _run_shadow_only(
             moneyline = diagnostic.pop("_moneyline_evidence", None)
             h2h = diagnostic.pop("_h2h_evidence", None)
             comparison = diagnostic.pop("_comparison_observation", None)
+            trial_input = diagnostic.pop("_trial_input", None)
+            if trial_builder and observation and trial_input:
+                trial_inputs[observation["observation_id"]] = trial_input
             diagnostics.append(diagnostic)
             if observation is not None:
                 observations.append(observation)
@@ -641,6 +656,8 @@ def _run_shadow_only(
         "configuration_fingerprint": contract["configuration_fingerprint"],
         "analyzed_at_utc": analyzed_at,
         "fixtures_discovered": len(raw),
+        "fixture_exclusions": exclusions,
+        "fixture_reconciliation": discovery_diagnostics.get("upcoming_fixture_reconciliation", {}),
         "fixtures_discovered_by_tour": count_by_tour(raw),
         "eligible_main_tour": len(eligible),
         "eligible_main_tour_by_tour": count_by_tour(eligible),
@@ -680,6 +697,23 @@ def _run_shadow_only(
             "green_created": False,
         },
     }
+    if trial_builder:
+        trials = {}
+        for obs in observations:
+            oid = obs["observation_id"]
+            if oid not in new_ids or oid not in trial_inputs:
+                continue
+            try:
+                trials[oid] = trial_builder(
+                    trial_inputs[oid], contract, obs["tour"], obs[payload_key]["probability_model_a"],
+                )
+            except Exception as exc:
+                # Never discard a valid production observation for a trial.
+                trials[oid] = {"error": type(exc).__name__}
+        summary["context_trials_v1"] = {
+            "market_used": False, "production_effect": False, "probabilities_a": trials,
+            "errors": sum("error" in result for result in trials.values()),
+        }
     _write_json_atomic(summary_path, summary)
     fetch_data.flush_tournament_cache()
     fetch_data.flush_fixtures_cache()

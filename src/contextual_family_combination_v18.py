@@ -194,6 +194,9 @@ def predict_contextual_combination_v18(
                 else:
                     balance = row["features"].get("contextual_recent_result_challenger_v5") or 0
                     adjustment = 0.27 * float(transfer) - 0.035 * float(balance)
+                # Retain the unconstrained value for isolated pre-match comparisons.
+                recent_audit["before_transfer"] = recent_signal
+                recent_audit["unlimited_transfer"] = adjustment
                 if adjustment * recent_signal < 0:
                     cap = recent_governance["opposing_modifier_cap"] * abs(recent_signal)
                     adjustment = max(-cap, min(cap, adjustment))
