@@ -200,6 +200,38 @@ def moneyline_evidence():
 
 
 class ContextualShadowReportTests(unittest.TestCase):
+    def test_isolated_h2h_is_not_enough_to_confirm_opposing_price(self):
+        prediction = observation()
+        shadow = prediction["contextual_shadow"]
+        shadow.update(probability_model_a=.571, probability_model_b=.429,
+                      probability_interval_90_model_a=[.518, .609])
+        recent, h2h = shadow["families"]
+        recent["impact_pp_model_a"] = 5.4
+        h2h.update(impact_pp_model_a=-1.2, data_state="OBSERVED")
+        quote = {**market(), "odds": {"a": 1.48, "b": 2.62},
+                 "market_probability_devig": {"a": .60, "b": .40}}
+        for n in (1, 0, None, True):
+            with self.subTest(competitive=n):
+                h2h["context_audit"] = {"raw_matches": 6, "eligible_matches": n}
+                original = copy.deepcopy(prediction)
+                view = report.build_report_view_model(prediction, quote)
+                review = view["market_review"]
+                self.assertEqual(review["status"], "H2H_ONLY_UNCONFIRMED")
+                self.assertGreater(review["conservative_ev_pct"], 0)
+                self.assertIsNone(review["handicap"])
+                self.assertIsNone(review["moneyline"])
+                html = report.render_report_html(view)
+                self.assertIn("H2H INSUFICIENTE", html)
+                self.assertNotIn("VALOR CONSERVADOR CONFIRMADO", html)
+                self.assertEqual(prediction, original)
+        h2h["context_audit"]["eligible_matches"] = 2
+        self.assertEqual(report.build_report_view_model(prediction, quote)
+                         ["market_review"]["status"], "CONSERVATIVE_POSITIVE")
+        h2h["context_audit"]["eligible_matches"] = 1
+        recent["impact_pp_model_a"] = -2.0
+        self.assertEqual(report.build_report_view_model(prediction, quote)
+                         ["market_review"]["status"], "CONSERVATIVE_POSITIVE")
+
     def test_contract_is_explicitly_non_operational(self):
         contract = report.load_report_contract()
         self.assertEqual(contract["mode"], "SHADOW_PREVIEW_ONLY")
@@ -403,9 +435,10 @@ class ContextualShadowReportTests(unittest.TestCase):
         prediction["contextual_shadow"]["families"][0][
             "impact_pp_model_a"
         ] = 5.4
-        prediction["contextual_shadow"]["families"][1][
-            "impact_pp_model_a"
-        ] = -1.2
+        prediction["contextual_shadow"]["families"][1].update(
+            impact_pp_model_a=-1.2, data_state="OBSERVED",
+            context_audit={"eligible_matches": 3},
+        )
         quote = {
             **market(),
             "odds": {"a": 1.48, "b": 2.62},
