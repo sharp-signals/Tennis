@@ -1199,7 +1199,7 @@ def is_non_competitive_tournament(value: Any) -> bool:
     """Return whether an event is factual-only and has zero pricing impact."""
     normalized = str(value).strip().casefold()
     # Product exclusion independent of official ranking points or feed tier.
-    if re.search(r"\bunited[\W_]*cup\b", normalized):
+    if re.search(r"\b(?:united|davis)[\W_]*cup\b|\btaça\s+davis\b", normalized):
         return True
     return any(marker in normalized for marker in NON_COMPETITIVE_EVENT_MARKERS)
 

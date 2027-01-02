@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts.run_contextual_shadow_v2 import _run_shadow_only, _write_json_atomic
+from src.contextual_context_trials import pre_match_trial
 from src.fenzobot_contextual_activation import ENV_NAME, activation_state
 from src.fenzobot_contextual_runtime import (
     DEFAULT_MODEL_PATH,
@@ -68,6 +69,7 @@ def run_release_only(*, max_matches: int = 0, workers: int = 4) -> dict:
         summary_path=SUMMARY_PATH,
         contract_loader=load_contract,
         predictor=predict_fenzobot_contextual,
+        trial_builder=pre_match_trial,
         observation_builder=build_observation,
         observation_ids_loader=existing_observation_ids,
         observation_appender=append_observations,

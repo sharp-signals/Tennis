@@ -15,7 +15,7 @@ from src.contextual_family_replay import (
 
 GLOBAL_RELEASE_ID = "FENZOBOT_CONTEXTUAL_2026_11"
 RELEASE_SLUG = "fenzobot-contextual-2026-11"
-RUNTIME_GENERATION = 24
+RUNTIME_GENERATION = 25
 COMBINATION_VERSION = "contextual-family-combination-v18-unanimous-consensus"
 CALIBRATION_VERSION = "contextual-probability-uncertainty-v18"
 ACCEPTED_HISTORICAL_RELEASES = [
@@ -145,6 +145,12 @@ ACCEPTED_HISTORICAL_RELEASES = [
             "78e0d1874b5d039bb51e626bddb274282020b01129ac67d1c4bc9138208741e8"
         ),
     },
+    {
+        "runtime_generation": 24,
+        "configuration_fingerprint": (
+            "7f1a4e0968ecba1df6cf0361877c6908cf900d61312adfb13c6b1418665d6ec9"
+        ),
+    },
 ]
 
 
@@ -156,7 +162,8 @@ def _read(path: Path) -> dict[str, Any]:
 
 
 def _sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # Match the LF bytes committed to Git even on Windows checkouts.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def build_release(
@@ -191,6 +198,7 @@ def build_release(
         "noncompetitive_event_policy": NON_COMPETITIVE_EVENT_POLICY_VERSION,
         "runtime_generation": RUNTIME_GENERATION,
         "recent_form_transfer": "atp-tier-performance-v1",
+        "davis_cup": "factual-only-v1",
     }
     manifest_material = {
         "global_release_id": GLOBAL_RELEASE_ID,
