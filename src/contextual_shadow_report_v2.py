@@ -691,6 +691,23 @@ def build_report_view_model(
             ),
         })
 
+    # A single competitive meeting still contributes to pricing. It cannot
+    # independently confirm a signal against a strict model favourite.
+    if (
+        market_review.get("status") == "CONSERVATIVE_POSITIVE"
+        and market_review["value_side_differs_from_model"]
+        and probability_a != probability_b
+    ):
+        support = [item for item in family_rows if item["direction"] == candidate_side]
+        if len(support) == 1 and support[0]["key"] == "matchup_h2h":
+            count = support[0]["context_audit"].get("eligible_matches")
+            if type(count) is not int or count < 2:
+                market_review.update({
+                    "status": "H2H_ONLY_UNCONFIRMED",
+                    "single_competitive_meeting": type(count) is int and count == 1,
+                    "value_side_differs_from_model": False,
+                })
+
     # Só um edge que continua positivo no limite conservador pode originar
     # mercados a consultar. Os restantes relatórios preservam o pricing para
     # auditoria, mas não mostram sugestões de Moneyline nem de handicap.
@@ -1369,6 +1386,19 @@ def _market_review_html(view: Mapping[str, Any]) -> str:
             '<div class="review-empty"><b>Mercados não formulados.</b> '
             "O lado favorito muda quando se retira uma única família. A estimativa central permanece visível para auditoria, mas não é robusta o suficiente para gerar uma seleção Moneyline ou handicap.</div>"
         )
+    elif status == "H2H_ONLY_UNCONFIRMED":
+        explanation = (
+            "Só o confronto direto favorece este jogador e há apenas um jogo competitivo."
+            if review.get("single_competitive_meeting") else
+            "Só o confronto direto favorece este jogador. Não foi possível confirmar pelo menos dois jogos competitivos."
+
+        )
+        body = (
+            '<div class="review-empty"><b>Apoio insuficiente.</b> '
+            f'{explanation} O valor esperado no cenário conservador é '
+            f'{_signed(review.get("conservative_ev_pct"), "%")}. '
+            'A odd justa mantém-se, sem sugestão de entrada.</div>'
+        )
     elif status == "CONTRARIAN_PRICE_ONLY":
         candidate_side = str(
             review.get("contrarian_candidate_side")
@@ -1572,6 +1602,9 @@ def _market_review_html(view: Mapping[str, Any]) -> str:
         if confirmed else
         "O pricing permanece disponível para auditoria. Sem edge conservador confirmado, este relatório não apresenta sugestões de Moneyline nem de handicap."
     )
+    if status == "H2H_ONLY_UNCONFIRMED":
+        section_title = "Preço favorável, sinal não confirmado"
+        market_note = "Um único confronto pode influenciar a previsão, mas não basta para confirmar o sinal contra o favorito."
     return f"""
       <section class="section market-review">
         <div class="section-head"><div><div class="eyebrow">VALIDAÇÃO HUMANA</div>
@@ -1853,7 +1886,7 @@ def render_report_html(view: Mapping[str, Any]) -> str:
     market_status = market_review.get("status")
     market_heading = (
         "Divergência de mercado"
-        if market_status == "SENSITIVE_EDGE_UNCONFIRMED"
+        if market_status in {"SENSITIVE_EDGE_UNCONFIRMED", "H2H_ONLY_UNCONFIRMED"}
         else "Valor Moneyline"
     )
     if market_status == "SENSITIVE_EDGE_UNCONFIRMED":
@@ -1862,6 +1895,8 @@ def render_report_html(view: Mapping[str, Any]) -> str:
             if value_side in {"a", "b"}
             else "Preço divergente, por auditar"
         )
+    elif market_status == "H2H_ONLY_UNCONFIRMED":
+        value_copy = f"{players[value_side]['name']} · apoio insuficiente no confronto direto"
     elif market_status == "CONTRARIAN_PRICE_ONLY":
         value_copy = (
             f"Sinal contrarian não confirmado · preço em "
@@ -1967,6 +2002,8 @@ def render_report_html(view: Mapping[str, Any]) -> str:
                 and conservative_ev is not None
                 and conservative_ev > 0
             )
+            else "H2H INSUFICIENTE · NÃO CONFIRMADO"
+            if review_status == "H2H_ONLY_UNCONFIRMED" and review_side == side
             else "DIVERGÊNCIA CONTRARIAN · NÃO VALIDADA"
             if (
                 review_status == "CONTRARIAN_PRICE_ONLY"

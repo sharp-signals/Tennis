@@ -92,6 +92,12 @@ def test_publication_notifies_only_unsettled_future_reports(tmp_path, monkeypatc
 
 
 class ContextualPublicationDeduplicationTests(unittest.TestCase):
+    def test_single_meeting_is_grouped_as_unconfirmed_yellow_signal(self):
+        self.assertEqual(
+            publication._notification_group("H2H_ONLY_UNCONFIRMED"),
+            (1, "🟡 CONFRONTO DIRETO INSUFICIENTE", "🟡"),
+        )
+
     def test_contrarian_price_is_grouped_as_unconfirmed_yellow_signal(self):
         order, heading, ball = publication._notification_group(
             "CONTRARIAN_PRICE_ONLY"
