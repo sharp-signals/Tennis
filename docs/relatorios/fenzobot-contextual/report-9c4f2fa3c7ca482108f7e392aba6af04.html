@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Alycia Parks vs Elena Gabriela Ruse · FENZOBOT_CONTEXTUAL_2026_11</title>
+  <style>
+    :root{--ink:#eef7ff;--muted:#8ba9c4;--panel:#0c2035;--panel2:#102a45;--line:#244866;
+      --cyan:#43d9d0;--blue:#55a7ff;--orange:#ff9b55;--red:#ff6475;--navy:#061522;--gold:#ffc857}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 15% 0,#113354 0,#061522 42%);
+      color:var(--ink);font:15px/1.45 Inter,Segoe UI,Arial,sans-serif}
+    .shell{max-width:1180px;margin:auto;padding:28px 18px 70px} .topline{display:flex;gap:12px;align-items:center;
+      justify-content:space-between;margin-bottom:18px} .brand{font-weight:900;letter-spacing:.16em;color:var(--cyan)}
+    .shadow-badge,.market-badge{border:1px solid var(--gold);color:var(--gold);border-radius:14px;padding:7px 11px;
+      font-size:11px;font-weight:800;letter-spacing:.09em} .hero,.section{background:linear-gradient(145deg,rgba(16,42,69,.96),rgba(8,27,45,.96));
+      border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px #0005}
+    .hero{padding:26px} .context{text-align:center;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-size:12px}
+    .versus{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin-top:8px}
+    .versus h1{font-size:clamp(23px,4vw,40px);line-height:1.05;margin:8px 0} .versus .right{text-align:right}
+    .hero-player{display:flex;gap:15px;align-items:center}.hero-player.side-b{flex-direction:row-reverse;text-align:right}
+    .hero-player small,.hero-player b{display:block}.hero-player small{color:var(--muted)}
+    .hero-player em{display:inline-block;margin-top:5px;padding:4px 7px;border-radius:999px;background:#173956;color:var(--cyan);font-size:9px;font-style:normal;font-weight:900;letter-spacing:.06em}
+    .portrait{width:76px;height:76px;flex:0 0 76px;border-radius:50%;overflow:hidden;border:3px solid var(--blue);display:grid;place-items:center;background:#173956;font-weight:900;font-size:22px}
+    .side-b .portrait{border-color:var(--orange)}.portrait img{width:100%;height:100%;object-fit:cover}
+    .vs{color:var(--muted);font-weight:900;font-size:20px} .summary{margin:18px 0 0;border-top:1px solid var(--line);
+      padding-top:17px;display:flex;gap:14px;justify-content:space-between;align-items:center}
+    .summary strong{font-size:18px} .summary span{color:var(--muted)} .section{margin-top:18px;padding:24px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .eyebrow{color:var(--cyan);font-weight:900;letter-spacing:.12em;font-size:12px} h2,h3,p{margin-top:0}
+    .pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px} .player-card{border:1px solid var(--line);
+      border-top:4px solid var(--blue);border-radius:16px;padding:20px;background:#0b2137} .player-card.side-b{border-top-color:var(--orange)}
+    .player-side{font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:900} .player-card h2{margin:6px 0}
+    .probability{font-size:42px;font-weight:950;letter-spacing:-.04em} .interval{color:var(--muted);margin-bottom:18px}
+    .stress-interval{color:#d7b56d;font-size:11px;margin:-11px 0 17px;padding:7px 9px;border-left:2px solid var(--gold);background:#2b271b}
+    .player-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px} .player-grid div{padding:12px;background:#132f4d;border-radius:10px}
+    .player-grid span,.ev-row span{display:block;color:var(--muted);font-size:11px} .player-grid strong{font-size:18px}
+    .positive strong{color:var(--cyan)} .negative strong{color:#b8c9d8} .ev-row{display:flex;gap:18px;margin-top:12px}
+    .ml-history{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.ml-history>div{padding:12px;background:#091b2c;border-radius:10px}
+    .ml-history span,.ml-history small{display:block;color:var(--muted);font-size:10px}.ml-history b{display:block;margin:3px 0;font-size:16px}
+    .sample-badge{display:inline-block;margin:3px 0 5px;padding:3px 7px;border-radius:999px;font-size:9px;font-style:normal;font-weight:900;letter-spacing:.06em}
+    .sample-badge.small{background:#452936;color:#ffb3bd}.sample-badge.trend{background:#463b1e;color:#ffd875}
+    .sample-badge.usable{background:#123d39;color:#69e4d6}.sample-badge.unavailable{background:#25384a;color:#9eb2c5}
+    .market-badge small{display:block;color:var(--muted);font-size:9px;letter-spacing:0;margin-top:2px}
+    .decision-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.decision-strip>div{padding:12px 14px;border-radius:12px;background:#102a45;border:1px solid var(--line)}
+    .decision-strip span,.decision-strip b{display:block}.decision-strip span{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.decision-strip b{font-size:16px;margin-top:3px}
+    .robustness{margin-top:9px;padding:10px 13px;border-radius:10px;border:1px solid var(--cyan);background:#0a2b35;font-size:12px}
+    .robustness.unstable{border-color:var(--gold);background:#322914}.robustness b{display:block;letter-spacing:.08em}.robustness span{color:#c8d8e7}
+    .consensus{display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(3,minmax(130px,1fr));gap:9px;margin-top:13px}
+    .consensus-summary,.consensus-side{padding:12px 14px;border-radius:12px;background:#102a45;border:1px solid var(--line)}
+    .consensus-summary b,.consensus-summary span,.consensus-side strong,.consensus-side span{display:block}
+    .consensus-summary span,.consensus-side span{color:var(--muted);font-size:11px}.consensus-side strong{font-size:24px}
+    .consensus-side.side-a{border-color:var(--blue)}.consensus-side.side-b{border-color:var(--orange)}
+    .market-note{margin-top:14px;padding:13px 15px;border-left:3px solid var(--gold);background:#152a3d;color:#c8d8e7}
+    .plausibility-alert{margin-top:14px;padding:15px 18px;border:1px solid var(--red);border-radius:12px;background:#361c2a}
+    .plausibility-alert b,.plausibility-alert span{display:block}.plausibility-alert b{color:#ff9aa6;letter-spacing:.08em}
+    .review-lead{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:14px}.review-lead>div{padding:14px;background:#132f4d;border-radius:11px}
+    .review-lead .review-no-ml{grid-column:1/-1}
+    .review-lead b,.review-lead strong{display:block;font-size:21px}.review-lead span{color:var(--muted);font-size:11px}
+    .review-grid{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,2fr);gap:14px}.review-card{background:#0b2137;border:1px solid var(--line);border-radius:16px;padding:18px}
+    .handicap-card{grid-column:1/-1}
+    .review-type{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.12em}.review-big{font-size:38px;font-weight:950}
+    .review-card p,.line-card small{color:var(--muted)}.price-zone,.line-zone{margin-top:12px;padding:10px;background:#132f4d;border-radius:9px}
+    .price-zone span,.line-zone span{display:block;color:var(--muted);font-size:9px;letter-spacing:.08em}.price-zone b,.line-zone b{font-size:16px}
+    .line-grid{display:grid;grid-template-columns:repeat(4,minmax(175px,1fr));gap:9px;margin-top:12px}.line-card{padding:13px;background:#102a45;border:1px solid #285171;border-radius:11px}
+    .line-card strong,.line-card small{display:block}.line-card strong{font-size:17px;line-height:1.2}.line-name{font-weight:950;font-size:23px;margin-bottom:7px;color:var(--cyan)}.line-intro{color:var(--muted);margin:8px 0 0}
+    .all-lines{margin-top:14px}.all-lines summary,.family-detail summary{color:var(--cyan);font-weight:800}.full-lines{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .review-empty{padding:20px;border:1px dashed #54718a;border-radius:14px;color:var(--muted)}
+    .quality{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center} .ring{width:140px;height:140px;border-radius:50%;
+      display:grid;place-content:center;text-align:center;background:conic-gradient(var(--cyan) 100.0%,#16334d 0);
+      position:relative} .ring:after{content:"";position:absolute;inset:12px;border-radius:50%;background:#0b2137}
+    .ring strong,.ring small{position:relative;z-index:1} .ring strong{font-size:30px} .quality-copy p{color:var(--muted)}
+    .family-row{display:grid;grid-template-columns:minmax(210px,1fr) minmax(240px,2fr) 88px;gap:16px;align-items:center;
+      padding:14px 0;border-bottom:1px solid #1b3a55} .family-row:last-child{border-bottom:0} .family-copy small,
+    .family-result small{display:block;color:var(--muted);font-size:11px} .family-scale{height:18px;position:relative;background:#091b2c;border-radius:9px}
+    .axis{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#66829b} .bar{position:absolute;top:4px;height:10px;width:calc(var(--strength)/2);border-radius:6px}
+    .bar.a{right:50%;background:var(--blue)} .bar.b{left:50%;background:var(--orange)} .bar.neutral{left:50%;width:2px;background:#66829b}
+    .grade-partial .bar{background-image:repeating-linear-gradient(45deg,#ffffff22 0 4px,transparent 4px 8px)}
+    .grade-unavailable{opacity:.55} .grade-observed_neutral .family-scale{opacity:.6}
+    .family-result{text-align:right;font-weight:900} .family-result.a{color:var(--blue)} .family-result.b{color:var(--orange)}
+    .family-detail{margin:0 0 8px;padding:10px 0 13px;border-top:0;border-bottom:1px solid #1b3a55}.factor-table{display:grid;gap:6px;margin-top:10px}
+    .factor-row{display:grid;grid-template-columns:minmax(210px,1.4fr) minmax(150px,1fr) minmax(180px,1fr) 130px;gap:12px;padding:10px;background:#091b2c;border-radius:8px;align-items:center}
+    .factor-row b{font-size:12px}.factor-row small{color:var(--muted);font-size:10px}.factor-visual{height:9px;border-radius:8px;background:#173956;overflow:hidden}
+    .factor-fill{display:block;height:100%;width:var(--factor-width);background:var(--blue);border-radius:8px}.factor-b .factor-fill{background:var(--orange)}
+    .factor-a b{color:var(--blue)}.factor-b b{color:var(--orange)}.factor-missing{opacity:.62}
+    .context-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:9px}.context-grid div{padding:9px;background:#132f4d;border-radius:8px}
+    .context-grid span,.context-grid b{display:block;font-size:11px}.context-grid span{color:var(--muted)}.family-detail-empty{color:var(--muted)}
+    .h2h-history{margin-top:10px;border:1px solid #213f58;border-radius:12px;overflow:hidden;background:#091927}
+    .h2h-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border-bottom:1px solid #213f58}
+    .h2h-history-head div b,.h2h-history-head div strong{display:block}.h2h-history-head div b{font-size:12px}.h2h-history-head div strong{margin-top:3px;color:#fff;font-size:16px}.h2h-history-head span{color:var(--muted);font-size:10px}
+    .tier-credit-history{margin-top:10px;border:1px solid #213f58;border-radius:12px;overflow:hidden;background:#091927}
+    .tier-credit-note{margin:0;padding:10px 13px;color:var(--muted);font-size:11px;border-bottom:1px solid #19354d}
+    .tier-credit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#19354d}
+    .tier-credit-player{padding:12px;background:#091927}.tier-credit-player-head{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:9px}
+    .tier-credit-player-head b{font-size:14px}.tier-credit-player-head strong{color:var(--cyan);font-size:16px}.tier-credit-player-head small{grid-column:1/-1;color:var(--muted)}
+    .tier-credit-match{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #173249}
+    .tier-credit-match b,.tier-credit-match small{display:block}.tier-credit-match b{font-size:11px}.tier-credit-match small{margin-top:2px;color:var(--muted);font-size:9px}
+    .tier-credit-match>span{text-align:right;color:#fff;font-size:10px}.tier-credit-match>span small{white-space:nowrap}
+    .h2h-match{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:12px;padding:10px 13px;border-bottom:1px solid #173048;border-left:4px solid var(--muted)}
+    .h2h-match:last-child{border-bottom:0}.h2h-match div b,.h2h-match div small{display:block}.h2h-match div b{font-size:12px}.h2h-match div small{margin-top:2px;color:var(--muted);font-size:10px}
+    .h2h-match strong{font-size:12px;text-align:right}.h2h-surface{padding:4px 7px;border-radius:999px;text-align:center;font-size:9px;font-weight:800;letter-spacing:.04em}
+    .h2h-match.h2h-excluded{opacity:.58;border-left-style:dashed}
+    .h2h-hard-outdoor{border-left-color:#3f9cff}.h2h-hard-outdoor .h2h-surface{color:#b9ddff;background:#174c75}
+    .h2h-hard-indoor{border-left-color:#9b7cff}.h2h-hard-indoor .h2h-surface{color:#ded2ff;background:#463679}
+    .h2h-clay{border-left-color:#e88248}.h2h-clay .h2h-surface{color:#ffd5bd;background:#713a20}
+    .h2h-grass{border-left-color:#64c97b}.h2h-grass .h2h-surface{color:#d5ffde;background:#245d32}
+    .h2h-unknown{border-left-color:#73879a}.h2h-unknown .h2h-surface{color:#d5e0e8;background:#354451}
+    .family-view-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0 8px;color:var(--muted);font-size:11px}
+    .family-view-toggle{display:flex;align-items:center;gap:8px}.family-view-switch{position:relative;width:44px;height:24px;flex:0 0 auto}
+    .family-view-switch input{position:absolute;opacity:0;pointer-events:none}.family-view-switch>span{position:absolute;inset:0;border:1px solid var(--line);border-radius:999px;background:#132f4d;cursor:pointer;transition:.2s}
+    .family-view-switch>span:before{content:"";position:absolute;width:18px;height:18px;left:2px;top:2px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 5px #0008}
+    .family-view-switch input:checked+span{background:#205f89;border-color:var(--cyan)}.family-view-switch input:checked+span:before{transform:translateX(20px)}
+    .family-view-switch input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:2px}
+    .family-xray-view{display:none;margin-top:10px;padding:14px;border:1px solid #213f58;border-radius:12px;background:#07121c}
+    .family-detail.xray-mode .family-simple-view{display:none}.family-detail.xray-mode .family-xray-view{display:block}
+    .xray-players{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-bottom:12px;color:var(--muted);font-size:10px;text-align:center}
+    .xray-players b:first-child{color:var(--blue);text-align:left}.xray-players b:last-child{color:var(--orange);text-align:right}
+    .xray-lines{position:relative}.xray-row{position:relative;padding:8px 0 11px;border-bottom:1px solid #173048}.xray-row:last-of-type{border-bottom:0}
+    .xray-row-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:12px}.xray-row-head b{font-size:11px}
+    .xray-a .xray-row-head b{color:var(--blue)}.xray-b .xray-row-head b{color:var(--orange)}.xray-missing{opacity:.42}
+    .xray-track{height:22px;position:relative;border-radius:6px;background:#101f2b;overflow:hidden}.xray-axis{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#ffffff55;z-index:2}
+    .xray-fill{position:absolute;top:0;bottom:0;width:var(--xray-width)}.xray-fill.a{right:50%;background:var(--blue)}.xray-fill.b{left:50%;background:var(--orange)}
+    .xray-track small{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);padding:2px 6px;border-radius:5px;background:#06111bd9;color:#dcecff;font-size:9px;white-space:nowrap}
+    .xray-trace{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:5}.xray-trace path{fill:none;stroke:#d9f7ff;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 4px #78cfff)}
+    .xray-trace circle{fill:#f6fdff;stroke:#20394a;stroke-width:1.5}
+    details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px} summary{cursor:pointer;color:var(--muted)}
+    .foot{color:var(--muted);text-align:center;margin-top:18px;font-size:12px}
+    @media(max-width:980px){.line-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.review-grid{grid-template-columns:1fr}
+      .handicap-card{grid-column:auto}.factor-row{grid-template-columns:minmax(180px,1.3fr) minmax(130px,1fr) minmax(150px,1fr)}.factor-row>:last-child{grid-column:2/-1}}
+    @media(max-width:760px){.pricing-grid{grid-template-columns:1fr}.quality{grid-template-columns:1fr}.ring{margin:auto}
+      .family-row{grid-template-columns:1fr}.family-result{text-align:left}.versus{grid-template-columns:1fr;text-align:center}
+      .versus .right{text-align:center}.hero-player,.hero-player.side-b{flex-direction:column;text-align:center}.vs{display:none}.summary{display:block}.player-grid{grid-template-columns:1fr}
+      .consensus,.decision-strip,.review-lead,.review-grid,.line-grid,.ml-history,.context-grid,.factor-row,.tier-credit-grid{grid-template-columns:1fr}.family-view-head{align-items:flex-start;flex-direction:column}.family-view-toggle{align-self:flex-end}.h2h-match,.tier-credit-match{grid-template-columns:1fr}.h2h-match strong,.tier-credit-match>span{text-align:left}}
+  </style>
+</head>
+<body><main class="shell">
+  <div class="topline"><div class="brand">FENZOBOT · FENZOBOT_CONTEXTUAL_2026_11</div><div class="shadow-badge">SHADOW · SEM DECISÃO</div></div>
+  <section class="hero">
+    <div class="context">WTA · WTA 500 · Brisbane International - Brisbane · Primeiras rondas · Rápido outdoor · 03/01/2027 · 04:00 UTC</div>
+    <div class="versus"><div class="hero-player side-a"><div class="portrait"><img src="data:image/jpeg;base64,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" alt="Alycia Parks"></div>
+          <div><h1>Alycia Parks</h1><small>Ranking WTA · n.º 57</small>
+          <b>54.0% Fenzobot</b>
+          <small>Fair 1.85 · Mercado 2.37</small><em>EV CONSERVADOR POSITIVO · EM REVISÃO</em></div></div><div class="vs">VS</div><div class="hero-player side-b"><div class="portrait"><span>EG</span></div>
+          <div><h1>Elena Gabriela Ruse</h1><small>Ranking WTA · n.º 67</small>
+          <b>46.0% Fenzobot</b>
+          <small>Fair 2.17 · Mercado 1.57</small><em>SEM EDGE POSITIVO</em></div></div></div>
+    <div class="summary"><div><strong>LEITURA DIRETA</strong><br><span>O modelo inclina-se para Alycia Parks, mantendo a incerteza explicitamente visível. A comparação de mercado é posterior e não altera esta leitura.</span></div>
+      <div class="market-badge">ODD DE MERCADO CAPTURADA<small>Bet365 · 02/01/2027 · 18:30 UTC</small></div></div>
+    <div class="decision-strip">
+      <div><span>Favorito do modelo</span><b>Alycia Parks · 54.0%</b></div>
+      <div><span>Faixa justa do favorito</span><b>1.70–2.03</b></div>
+      <div><span>Valor Moneyline</span><b>Alycia Parks · EV conservador +16.7%</b></div>
+    </div>
+    <div class="robustness unstable"><b>LADO MANTIDO · MARGEM FRÁGIL</b><span>Teste de robustez: ao retirar apenas Forma recente ajustada, Alycia Parks continua à frente, mas por margem curta (50.6%).</span></div>
+    <div class="consensus"><div class="consensus-summary"><b>Vantagem global ligeira</b>
+      <span>A direção conta; a intensidade de cada família determina quanto pesa.</span></div><div class="consensus-side side-a"><strong>2</strong><span>família(s) favorecem<br>Alycia Parks</span></div><div class="consensus-side side-b"><strong>3</strong><span>família(s) favorecem<br>Elena Gabriela Ruse</span></div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">NÚCLEO DE PRICING</div><h2>Probabilidade e fair odd independentes</h2></div></div>
+    <div class="pricing-grid">
+      <article class="player-card side-a">
+        <div class="player-side">MODELO A</div>
+        <h2>Alycia Parks</h2>
+        <div class="probability">54.0%</div>
+        <div class="interval">Faixa histórica de calibração (90%) · 49.2%–58.8% · 285 casos comparáveis</div>
+        
+        <div class="player-grid">
+          <div><span>Fair odd</span><strong>1.85</strong></div>
+          <div><span>Faixa justa</span><strong>1.70–2.03</strong></div>
+          <div><span>Odd observada</span><strong>2.37</strong></div>
+          <div class="positive"><span>Diferença vs prob. de-vig</span><strong>+14.2 p.p.</strong></div>
+        </div>
+        <div class="ev-row">
+          <span>EV central <b>+28.0%</b></span>
+          <span>EV no limite conservador <b>+16.7%</b></span>
+        </div>
+        <div class="ml-history">
+          <div><span>WIN RATE MONEYLINE · BO3</span><b>38.7% · 48/124</b><em class="sample-badge usable">AMOSTRA UTILIZÁVEL · n=124</em><small>Histórico geral com odds observadas</small></div>
+          <div><span>HISTÓRICO NESTA FAIXA DE ODD · 2.31-2.60</span><b>25.0% · 2/8</b><em class="sample-badge small">AMOSTRA PEQUENA · n=8</em><small>Dado descritivo · break-even 42.2% · margem -17.2 p.p.</small></div>
+        </div>
+      </article>
+      <article class="player-card side-b">
+        <div class="player-side">MODELO B</div>
+        <h2>Elena Gabriela Ruse</h2>
+        <div class="probability">46.0%</div>
+        <div class="interval">Faixa histórica de calibração (90%) · 41.2%–50.8% · 285 casos comparáveis</div>
+        
+        <div class="player-grid">
+          <div><span>Fair odd</span><strong>2.17</strong></div>
+          <div><span>Faixa justa</span><strong>1.97–2.43</strong></div>
+          <div><span>Odd observada</span><strong>1.57</strong></div>
+          <div class="negative"><span>Diferença vs prob. de-vig</span><strong>-14.2 p.p.</strong></div>
+        </div>
+        <div class="ev-row">
+          <span>EV central <b>-27.8%</b></span>
+          <span>EV no limite conservador <b>-35.3%</b></span>
+        </div>
+        <div class="ml-history">
+          <div><span>WIN RATE MONEYLINE · BO3</span><b>N/D · sem amostra histórica com odds</b><em class="sample-badge unavailable">SEM AMOSTRA</em><small>Histórico geral com odds observadas</small></div>
+          <div><span>HISTÓRICO NESTA FAIXA DE ODD · N/D</span><b>N/D · amostra inexistente nesta faixa</b><em class="sample-badge unavailable">SEM AMOSTRA</em><small>Dado descritivo · break-even 63.7% · margem N/D</small></div>
+        </div>
+      </article></div>
+    <div class="market-note"><b>Mercado observado apenas depois da previsão.</b> Cotação mais recente desta execução · Bet365 · RapidAPI Tennis API / recent-odds · 02/01/2027 · 18:30 UTC</div>
+    
+        <div class="plausibility-alert"><b>REVISÃO DE PLAUSIBILIDADE</b>
+          <span>O mercado atribui 60.15%
+          a Elena Gabriela Ruse, contra 45.99%
+          no modelo: diferença total de 14.16
+          p.p. A cotação está 9.37 p.p.
+          para lá do intervalo estatístico de 90%. Falta evidência numa família principal ou um dos jogadores não tem jogos recentes no circuito principal. A diferença atingiu o limite de revisão de 10 p.p. Esta divergência não altera
+          a fair odd, mas exige rever identidade, dados em falta e calibração
+          antes de qualquer decisão.</span></div>
+  </section>
+  
+      <section class="section market-review">
+        <div class="section-head"><div><div class="eyebrow">VALIDAÇÃO HUMANA</div>
+          <h2>Sem valor confirmado</h2></div><div class="shadow-badge">SEM ENTRADA AUTOMÁTICA</div></div>
+        <div class="review-empty"><b>Edge retido para revisão de plausibilidade.</b> O mercado está fora do intervalo de 90% com diferença de 14.2 p.p. (limite de revisão de 10 p.p.) e dados principais insuficientes para comparar os jogadores. A fair odd não é alterada pelo mercado, mas o sinal não fica verde e não são sugeridos Moneyline nem handicaps até serem revistos identidade, cobertura e calibração.</div>
+        <div class="market-note">O pricing permanece disponível para auditoria. Sem edge conservador confirmado, este relatório não apresenta sugestões de Moneyline nem de handicap.</div>
+      </section>
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">QUALIDADE DA EVIDÊNCIA</div><h2>O que foi realmente medido</h2></div></div>
+    <div class="quality"><div class="ring"><strong>100%</strong><small>5/5 avaliadas</small></div>
+      <div class="quality-copy"><h3>5/5 famílias calculadas · podem existir lacunas internas</h3><p>Pronto para validação prospetiva</p>
+      <p><b>4 sólida(s)</b> · <b>1 parcial(is)</b> · 0 consultada(s) sem ocorrência · 0 indisponível(is). Uma consulta sem ocorrência conta como cobertura, mas vale zero no índice.</p>
+      <p>Bin histórico de calibração: <b>285 casos</b>. Evidência parcial alarga a incerteza; dados em falta nunca são tratados como empate.</p></div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">MAPA DAS FAMÍLIAS</div><h2>Direção e contributo para a previsão</h2></div></div>
+    
+          <div class="family-row grade-partial">
+            <div class="family-copy">
+              <strong>Forma recente ajustada</strong>
+              <small>Evidência parcial</small>
+            </div>
+            <div class="family-scale" aria-label="Contributo relativo da família">
+              <span class="axis"></span>
+              <span class="bar a" style="--strength:38.69%"></span>
+            </div>
+            <div class="family-result a">
+              Alycia Parks
+              <small>vantagem moderada</small>
+            </div>
+          </div>
+          <details class="family-detail"><summary>Ver o que entrou nesta família</summary>
+            <div class="family-view-head"><span>Como quer ver os fatores?</span><div class="family-view-toggle"><span>Leitura simples</span><label class="family-view-switch"><input type="checkbox" aria-label="Alternar para Raio-X de impacto"><span></span></label><span>Raio-X de impacto</span></div></div><div class="factor-table family-simple-view"><div class="factor-row factor-neutral"><span class="factor-name">Resultados recentes · circuito principal</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Sem vantagem material</b><small>sem impacto material</small></div><div class="factor-row factor-a"><span class="factor-name">Competitividade · circuito principal</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:41.2%"></span></div><b>Favorece Alycia Parks</b><small>impacto forte</small></div><div class="factor-row factor-missing"><span class="factor-name">Qualidade das vitórias</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Sem dados · sem leitura factual</b><small>impacto zero</small></div><div class="factor-row factor-missing"><span class="factor-name">Resultados · nível ATP/WTA inferior</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Não aplicável · sem amostra neste contexto</b><small>impacto zero</small></div><div class="factor-row factor-missing"><span class="factor-name">Competitividade · nível ATP/WTA inferior</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Não aplicável · sem amostra neste contexto</b><small>impacto zero</small></div><div class="factor-row factor-missing"><span class="factor-name">Resultados · Challenger</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Não aplicável · sem amostra neste contexto</b><small>impacto zero</small></div><div class="factor-row factor-missing"><span class="factor-name">Competitividade · Challenger</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Não aplicável · sem amostra neste contexto</b><small>impacto zero</small></div><div class="factor-row factor-a"><span class="factor-name">Crédito das vitórias pela categoria</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:58.8%"></span></div><b>Favorece Alycia Parks</b><small>fator dominante nesta família</small></div><div class="factor-row factor-neutral"><span class="factor-name">Mudança recente de nível competitivo</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Sem vantagem material</b><small>sem impacto material</small></div></div><div class="family-xray-view" aria-hidden="true"><div class="xray-players"><b>Alycia Parks</b><span>força relativa dentro da família</span><b>Elena Gabriela Ruse</b></div><div class="xray-lines"><div class="xray-row xray-neutral" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Resultados recentes · circuito principal</span><b>Neutro</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>sem impacto material</small></div></div><div class="xray-row xray-a" data-impact-side="a" data-impact-pct="41.2"><div class="xray-row-head"><span>Competitividade · circuito principal</span><b>Alycia Parks</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill a" style="--xray-width:20.60%"></span><small>impacto forte</small></div></div><div class="xray-row xray-missing" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Qualidade das vitórias</span><b>Sem dados</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>impacto zero</small></div></div><div class="xray-row xray-missing" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Resultados · nível ATP/WTA inferior</span><b>Não aplicável</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>impacto zero</small></div></div><div class="xray-row xray-missing" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Competitividade · nível ATP/WTA inferior</span><b>Não aplicável</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>impacto zero</small></div></div><div class="xray-row xray-missing" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Resultados · Challenger</span><b>Não aplicável</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>impacto zero</small></div></div><div class="xray-row xray-missing" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Competitividade · Challenger</span><b>Não aplicável</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>impacto zero</small></div></div><div class="xray-row xray-a" data-impact-side="a" data-impact-pct="58.8"><div class="xray-row-head"><span>Crédito das vitórias pela categoria</span><b>Alycia Parks</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill a" style="--xray-width:29.40%"></span><small>fator dominante nesta família</small></div></div><div class="xray-row xray-neutral" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Mudança recente de nível competitivo</span><b>Neutro</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>sem impacto material</small></div></div><svg class="xray-trace" aria-hidden="true"><path></path><g></g></svg></div></div><div class="tier-credit-history"><div class="h2h-history-head"><div><b>Como foi calculado o crédito pela categoria</b><strong>Vitórias dos últimos 90 dias</strong></div><span>mais recente primeiro</span></div><p class="tier-credit-note">Cada vitória recebe a categoria do torneio e perde peso com o tempo. As derrotas valem zero, mas continuam no denominador. A ronda e o adversário são mostrados para auditoria; não alteram este subpeso.</p><p class="tier-credit-note">Só há jogos de Alycia Parks no circuito principal. Nos resultados e na competitividade desse nível, o modelo usa uma referência neutra para o outro jogador.</p><div class="tier-credit-grid"><div class="tier-credit-player"><div class="tier-credit-player-head"><b>Alycia Parks</b><strong>12.7/100</strong><small>2 vitórias · 4 jogos no denominador</small><small>Circuito principal · 2 V · 2 D</small><small>Challenger · sem jogos registados</small></div><div class="tier-credit-match"><div><b>Tokyo</b><small>29/10/2026 · R16 · vs Kimberly Birrell</small></div><span>ATP/WTA 500<small>base 0.250 · atualidade 47% · crédito 0.117</small></span></div><div class="tier-credit-match"><div><b>Tokyo</b><small>26/10/2026 · R32 · vs Xin Yu Wang</small></div><span>ATP/WTA 500<small>base 0.250 · atualidade 45% · crédito 0.113</small></span></div></div><div class="tier-credit-player"><div class="tier-credit-player-head"><b>Elena Gabriela Ruse</b><strong>0.0/100</strong><small>0 vitórias · 0 jogos no denominador</small><small>Circuito principal · sem jogos registados</small><small>Challenger · sem jogos registados</small></div><p>Sem vitórias com crédito nesta janela.</p></div></div></div>
+          </details>
+          <div class="family-row grade-solid">
+            <div class="family-copy">
+              <strong>Força estrutural</strong>
+              <small>Evidência sólida</small>
+            </div>
+            <div class="family-scale" aria-label="Contributo relativo da família">
+              <span class="axis"></span>
+              <span class="bar a" style="--strength:33.88%"></span>
+            </div>
+            <div class="family-result a">
+              Alycia Parks
+              <small>vantagem moderada</small>
+            </div>
+          </div>
+          <details class="family-detail"><summary>Ver o que entrou nesta família</summary>
+            <div class="family-view-head"><span>Como quer ver os fatores?</span><div class="family-view-toggle"><span>Leitura simples</span><label class="family-view-switch"><input type="checkbox" aria-label="Alternar para Raio-X de impacto"><span></span></label><span>Raio-X de impacto</span></div></div><div class="factor-table family-simple-view"><div class="factor-row factor-neutral"><span class="factor-name">Distância material de ranking</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Sem vantagem material</b><small>sem impacto material</small></div><div class="factor-row factor-neutral"><span class="factor-name">Ranking representativo</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Sem vantagem material</b><small>sem impacto material</small></div><div class="factor-row factor-a"><span class="factor-name">Diferença de pontos</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:30.8%"></span></div><b>Favorece Alycia Parks</b><small>impacto forte</small></div><div class="factor-row factor-neutral"><span class="factor-name">Ajuste do ranking durante o regresso</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Sem vantagem material</b><small>sem impacto material</small></div><div class="factor-row factor-neutral"><span class="factor-name">Ajuste dos pontos durante o regresso</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Sem vantagem material</b><small>sem impacto material</small></div><div class="factor-row factor-neutral"><span class="factor-name">Contexto de regresso após hiato</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Sem vantagem material</b><small>sem impacto material</small></div><div class="factor-row factor-a"><span class="factor-name">Trajetória do ranking</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:2.8%"></span></div><b>Favorece Alycia Parks</b><small>impacto ligeiro</small></div><div class="factor-row factor-a"><span class="factor-name">Inatividade</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:66.4%"></span></div><b>Favorece Alycia Parks</b><small>fator dominante nesta família</small></div></div><div class="family-xray-view" aria-hidden="true"><div class="xray-players"><b>Alycia Parks</b><span>força relativa dentro da família</span><b>Elena Gabriela Ruse</b></div><div class="xray-lines"><div class="xray-row xray-neutral" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Distância material de ranking</span><b>Neutro</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>sem impacto material</small></div></div><div class="xray-row xray-neutral" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Ranking representativo</span><b>Neutro</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>sem impacto material</small></div></div><div class="xray-row xray-a" data-impact-side="a" data-impact-pct="30.8"><div class="xray-row-head"><span>Diferença de pontos</span><b>Alycia Parks</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill a" style="--xray-width:15.39%"></span><small>impacto forte</small></div></div><div class="xray-row xray-neutral" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Ajuste do ranking durante o regresso</span><b>Neutro</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>sem impacto material</small></div></div><div class="xray-row xray-neutral" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Ajuste dos pontos durante o regresso</span><b>Neutro</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>sem impacto material</small></div></div><div class="xray-row xray-neutral" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Contexto de regresso após hiato</span><b>Neutro</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>sem impacto material</small></div></div><div class="xray-row xray-a" data-impact-side="a" data-impact-pct="2.8"><div class="xray-row-head"><span>Trajetória do ranking</span><b>Alycia Parks</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill a" style="--xray-width:1.40%"></span><small>impacto ligeiro</small></div></div><div class="xray-row xray-a" data-impact-side="a" data-impact-pct="66.4"><div class="xray-row-head"><span>Inatividade</span><b>Alycia Parks</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill a" style="--xray-width:33.21%"></span><small>fator dominante nesta família</small></div></div><svg class="xray-trace" aria-hidden="true"><path></path><g></g></svg></div></div><div class="context-grid"><div><span>Ranking atual</span><b>Alycia Parks #57 · Elena Gabriela Ruse #67</b></div><div><span>Pontos atuais</span><b>Alycia Parks 1064 · Elena Gabriela Ruse 968</b></div><div><span>Melhor ranking observado</span><b>Alycia Parks #42 · Elena Gabriela Ruse #51</b></div><div><span>Ranking típico (365 dias)</span><b>Alycia Parks ~#79 · Elena Gabriela Ruse ~#75</b></div><div><span>Representatividade do ranking atual</span><b>Alycia Parks 78% · Elena Gabriela Ruse 90%</b></div></div>
+          </details>
+          <div class="family-row grade-solid">
+            <div class="family-copy">
+              <strong>Superfície e condições</strong>
+              <small>Evidência sólida</small>
+            </div>
+            <div class="family-scale" aria-label="Contributo relativo da família">
+              <span class="axis"></span>
+              <span class="bar b" style="--strength:6.48%"></span>
+            </div>
+            <div class="family-result b">
+              Elena Gabriela Ruse
+              <small>vantagem muito ligeira</small>
+            </div>
+          </div>
+          <details class="family-detail"><summary>Ver o que entrou nesta família</summary>
+            <div class="family-view-head"><span>Como quer ver os fatores?</span><div class="family-view-toggle"><span>Leitura simples</span><label class="family-view-switch"><input type="checkbox" aria-label="Alternar para Raio-X de impacto"><span></span></label><span>Raio-X de impacto</span></div></div><div class="factor-table family-simple-view"><div class="factor-row factor-a"><span class="factor-name">Carreira neste piso</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:2.2%"></span></div><b>Favorece Alycia Parks</b><small>impacto ligeiro</small></div><div class="factor-row factor-b"><span class="factor-name">Época anterior neste piso</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:18.6%"></span></div><b>Favorece Elena Gabriela Ruse</b><small>impacto moderado</small></div><div class="factor-row factor-missing"><span class="factor-name">Época atual neste piso</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Sem dados · sem leitura factual</b><small>impacto zero</small></div><div class="factor-row factor-b"><span class="factor-name">Qualidade no piso · carreira</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:48.4%"></span></div><b>Favorece Elena Gabriela Ruse</b><small>fator dominante nesta família</small></div><div class="factor-row factor-b"><span class="factor-name">Qualidade no piso · época anterior</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:30.8%"></span></div><b>Favorece Elena Gabriela Ruse</b><small>impacto forte</small></div><div class="factor-row factor-missing"><span class="factor-name">Qualidade no piso · época atual</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:0.0%"></span></div><b>Sem dados · sem leitura factual</b><small>impacto zero</small></div></div><div class="family-xray-view" aria-hidden="true"><div class="xray-players"><b>Alycia Parks</b><span>força relativa dentro da família</span><b>Elena Gabriela Ruse</b></div><div class="xray-lines"><div class="xray-row xray-a" data-impact-side="a" data-impact-pct="2.2"><div class="xray-row-head"><span>Carreira neste piso</span><b>Alycia Parks</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill a" style="--xray-width:1.09%"></span><small>impacto ligeiro</small></div></div><div class="xray-row xray-b" data-impact-side="b" data-impact-pct="18.6"><div class="xray-row-head"><span>Época anterior neste piso</span><b>Elena Gabriela Ruse</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill b" style="--xray-width:9.29%"></span><small>impacto moderado</small></div></div><div class="xray-row xray-missing" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Época atual neste piso</span><b>Sem dados</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>impacto zero</small></div></div><div class="xray-row xray-b" data-impact-side="b" data-impact-pct="48.4"><div class="xray-row-head"><span>Qualidade no piso · carreira</span><b>Elena Gabriela Ruse</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill b" style="--xray-width:24.20%"></span><small>fator dominante nesta família</small></div></div><div class="xray-row xray-b" data-impact-side="b" data-impact-pct="30.8"><div class="xray-row-head"><span>Qualidade no piso · época anterior</span><b>Elena Gabriela Ruse</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill b" style="--xray-width:15.42%"></span><small>impacto forte</small></div></div><div class="xray-row xray-missing" data-impact-side="N/D" data-impact-pct="0.0"><div class="xray-row-head"><span>Qualidade no piso · época atual</span><b>Sem dados</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill " style="--xray-width:0.00%"></span><small>impacto zero</small></div></div><svg class="xray-trace" aria-hidden="true"><path></path><g></g></svg></div></div>
+          </details>
+          <div class="family-row grade-solid">
+            <div class="family-copy">
+              <strong>Matchup e confronto direto</strong>
+              <small>Evidência sólida</small>
+            </div>
+            <div class="family-scale" aria-label="Contributo relativo da família">
+              <span class="axis"></span>
+              <span class="bar b" style="--strength:19.70%"></span>
+            </div>
+            <div class="family-result b">
+              Elena Gabriela Ruse
+              <small>H2H factual muito ligeiro · impacto no preço ligeiro</small>
+            </div>
+          </div>
+          <details class="family-detail"><summary>Ver o que entrou nesta família</summary>
+            <div class="family-view-head"><span>Como quer ver os fatores?</span><div class="family-view-toggle"><span>Leitura simples</span><label class="family-view-switch"><input type="checkbox" aria-label="Alternar para Raio-X de impacto"><span></span></label><span>Raio-X de impacto</span></div></div><div class="factor-table family-simple-view"><div class="factor-row factor-b"><span class="factor-name">Confronto direto global</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:100.0%"></span></div><b>Favorece Elena Gabriela Ruse</b><small>fator dominante nesta família</small></div></div><div class="family-xray-view" aria-hidden="true"><div class="xray-players"><b>Alycia Parks</b><span>força relativa dentro da família</span><b>Elena Gabriela Ruse</b></div><div class="xray-lines"><div class="xray-row xray-b" data-impact-side="b" data-impact-pct="100.0"><div class="xray-row-head"><span>Confronto direto global</span><b>Elena Gabriela Ruse</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill b" style="--xray-width:50.00%"></span><small>fator dominante nesta família</small></div></div><svg class="xray-trace" aria-hidden="true"><path></path><g></g></svg></div></div><div class="context-grid"><div><span>H2H factual encontrado</span><b>1</b></div><div><span>H2H competitivo usado</span><b>1</b></div><div><span>No piso atual · contexto informativo</span><b>0</b></div><div><span>Exibições excluídas do cálculo</span><b>0</b></div></div><div class="h2h-history"><div class="h2h-history-head"><div><b>H2H competitivo usado no preço</b><strong>Alycia Parks 0–1 Elena Gabriela Ruse</strong></div><span>mais recente primeiro</span></div><div class="h2h-match h2h-hard-indoor"><span class="h2h-surface">Rápido indoor</span><div><b>Elena Gabriela Ruse</b><small>17/10/2023 · Transylvania Open - Cluj-NapocaN/D</small></div><strong>6-2 1-6 6-4</strong></div></div>
+          </details>
+          <div class="family-row grade-solid">
+            <div class="family-copy">
+              <strong>Serviço e resposta</strong>
+              <small>Evidência sólida</small>
+            </div>
+            <div class="family-scale" aria-label="Contributo relativo da família">
+              <span class="axis"></span>
+              <span class="bar b" style="--strength:1.26%"></span>
+            </div>
+            <div class="family-result b">
+              Elena Gabriela Ruse
+              <small>vantagem residual</small>
+            </div>
+          </div>
+          <details class="family-detail"><summary>Ver o que entrou nesta família</summary>
+            <div class="family-view-head"><span>Como quer ver os fatores?</span><div class="family-view-toggle"><span>Leitura simples</span><label class="family-view-switch"><input type="checkbox" aria-label="Alternar para Raio-X de impacto"><span></span></label><span>Raio-X de impacto</span></div></div><div class="factor-table family-simple-view"><div class="factor-row factor-a"><span class="factor-name">Serviço no piso</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:48.7%"></span></div><b>Favorece Alycia Parks</b><small>fator dominante nesta família</small></div><div class="factor-row factor-b"><span class="factor-name">Resposta no piso</span><div class="factor-visual"><span class="factor-fill" style="--factor-width:51.3%"></span></div><b>Favorece Elena Gabriela Ruse</b><small>fator dominante nesta família</small></div></div><div class="family-xray-view" aria-hidden="true"><div class="xray-players"><b>Alycia Parks</b><span>força relativa dentro da família</span><b>Elena Gabriela Ruse</b></div><div class="xray-lines"><div class="xray-row xray-a" data-impact-side="a" data-impact-pct="48.7"><div class="xray-row-head"><span>Serviço no piso</span><b>Alycia Parks</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill a" style="--xray-width:24.36%"></span><small>fator dominante nesta família</small></div></div><div class="xray-row xray-b" data-impact-side="b" data-impact-pct="51.3"><div class="xray-row-head"><span>Resposta no piso</span><b>Elena Gabriela Ruse</b></div><div class="xray-track"><span class="xray-axis"></span><span class="xray-fill b" style="--xray-width:25.64%"></span><small>fator dominante nesta família</small></div></div><svg class="xray-trace" aria-hidden="true"><path></path><g></g></svg></div></div>
+          </details>
+    <div class="market-note">As barras mostram a força relativa dentro de cada família. Ao abrir uma família, o relatório identifica em linguagem simples que fator favorece cada jogador e com que intensidade.</div>
+  </section>
+  <p class="foot">Modelo em validação prospetiva · o mercado nunca entra na probabilidade Fenzobot · sem entrada automática.</p>
+</main><script>
+(() => {
+  const svgNs = "http://www.w3.org/2000/svg";
+  function drawFamilyTrace(detail) {
+    if (!detail.classList.contains("xray-mode") || !detail.open) return;
+    const box = detail.querySelector(".xray-lines");
+    const svg = detail.querySelector(".xray-trace");
+    if (!box || !svg) return;
+    const rect = box.getBoundingClientRect();
+    const rows = [...box.querySelectorAll(".xray-row[data-impact-side]")]
+      .filter(row => row.dataset.impactSide && Number(row.dataset.impactPct) > 0);
+    const points = rows.map(row => {
+      const rowRect = row.getBoundingClientRect();
+      const direction = row.dataset.impactSide === "a" ? -1 : 1;
+      return {
+        x: rect.width * (.5 + direction * .45 * Number(row.dataset.impactPct) / 100),
+        y: rowRect.top - rect.top + rowRect.height - 15
+      };
+    });
+    svg.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
+    const path = svg.querySelector("path");
+    const dots = svg.querySelector("g");
+    if (!points.length) {
+      path.setAttribute("d", "");
+      dots.replaceChildren();
+      return;
+    }
+    let d = `M ${points[0].x} ${points[0].y}`;
+    for (let index = 1; index < points.length; index += 1) {
+      const previous = points[index - 1];
+      const current = points[index];
+      const middleY = (previous.y + current.y) / 2;
+      d += ` C ${previous.x} ${middleY}, ${current.x} ${middleY}, ${current.x} ${current.y}`;
+    }
+    path.setAttribute("d", d);
+    dots.replaceChildren(...points.map(point => {
+      const dot = document.createElementNS(svgNs, "circle");
+      dot.setAttribute("cx", point.x);
+      dot.setAttribute("cy", point.y);
+      dot.setAttribute("r", 3.5);
+      return dot;
+    }));
+  }
+  document.querySelectorAll(".family-detail").forEach(detail => {
+    const toggle = detail.querySelector(".family-view-switch input");
+    const xray = detail.querySelector(".family-xray-view");
+    if (!toggle || !xray) return;
+    toggle.addEventListener("change", () => {
+      detail.classList.toggle("xray-mode", toggle.checked);
+      xray.setAttribute("aria-hidden", toggle.checked ? "false" : "true");
+      requestAnimationFrame(() => drawFamilyTrace(detail));
+    });
+    detail.addEventListener("toggle", () => {
+      if (detail.open) requestAnimationFrame(() => drawFamilyTrace(detail));
+    });
+  });
+  window.addEventListener("resize", () => {
+    document.querySelectorAll(".family-detail.xray-mode").forEach(drawFamilyTrace);
+  });
+})();
+</script></body></html>
